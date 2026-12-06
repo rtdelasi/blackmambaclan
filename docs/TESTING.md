@@ -1,0 +1,228 @@
+# BLACK MAMBA CLAN — Manual Testing Checklists
+
+> Manual QA template organized by build phase. Populate test cases and record pass/fail results (with date, viewport/device, and notes) as each phase is completed.
+
+---
+
+## Phase 1 — Planning & Design Brief
+- [ ] `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`, `docs/TESTING.md`, `docs/DESIGN_BRIEF.md` exist and align with `docs/BLACK_MAMBA_CLAN_BUILD_GUIDE.md`
+- [ ] `docs/DESIGN_BRIEF.md` accurately describes logo shapes, symbolism, and measured colors from `public/brand/`
+- [ ] `docs/PROGRESS.md` lists all 16 phases
+
+**Notes / Sign-off:**
+- Date:
+- Reviewer:
+
+---
+
+## Phase 2 — Project Setup & Database Connection
+- [x] `npm run typecheck`, `npm run lint`, and `npm run build` pass
+- [ ] `001_core.sql` – `004_views.sql` applied in order in Supabase SQL Editor without errors
+- [ ] Initial `super_admin` row inserted into `admin_profiles`
+- [ ] `npm run dev` renders `/` with `DB connected` (currently shows readable missing-env message until `.env.local` is created)
+- [x] `.env.local` is git-ignored; `.env.example` contains variable names only
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 3 — Design System & Style Guide (`/styleguide`)
+- [ ] `/styleguide` renders cleanly at `360px`, `768px`, `1280px` with zero horizontal overflow
+- [ ] Production build returns `404` for `/styleguide`
+- [ ] Color tokens in `app/globals.css` match `docs/DESIGN_BRIEF.md` (`Final tokens`)
+- [ ] Text/background contrast ratios meet WCAG 2.2 AA (`4.5:1+` normal text, `3:1+` large/UI)
+- [ ] Keyboard `Tab` focus rings visible on all controls; `Modal` closes via `ESC` and restores focus
+- [ ] `prefers-reduced-motion` disables/reduces animations
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 4 — Layout, Navigation & Homepage
+- [ ] Sticky header, active link state, and scroll opacity transition work
+- [ ] Mobile slide-over menu traps focus, locks body scroll, and operates by keyboard
+- [ ] All header, hero CTA, section, and footer links resolve (no 404s, no dead buttons)
+- [ ] Animated stats strip counts up once on view (respects `prefers-reduced-motion`)
+- [ ] Featured players carousel supports keyboard arrows and touch swipe
+- [ ] Tested at `360px`, `768px`, `1280px` and on a physical phone
+- [ ] Lighthouse mobile baseline recorded: Perf ___ / A11y ___ / BP ___ / SEO ___
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 5 — Roster & Player Profiles (`/players`, `/players/[slug]`)
+- [ ] Search by username debounces and updates results
+- [ ] Role, playstyle, status filters and sort update URL query string
+- [ ] Reloading or pasting a filtered URL in a new tab restores identical results
+- [ ] Empty filter state renders with working "Clear filters" button
+- [ ] Missing `avatar_url` falls back to initials monogram; private fields (`full_name`, hidden `efootball_id`) not exposed
+- [ ] Invalid `/players/[slug]` renders `not-found` page
+- [ ] Formation SVG renders known formations and hides gracefully if unknown
+- [ ] Tested at `360px` and keyboard-only
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 6 — Leadership (`/leadership`, `/leadership/[slug]`)
+- [ ] Top-ranked leader (`sort_order`) appears as spotlight card; remaining leaders in grid
+- [ ] SVG hierarchy diagram builds dynamically from leader data
+- [ ] Leader detail page links to player profile when `member_id` is set; prev/next works
+- [ ] Missing optional fields hide cleanly with no blank gaps
+- [ ] Invalid `/leadership/[slug]` returns `404`
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 7 — Hall of Fame & About (`/hall-of-fame`, `/hall-of-fame/[slug]`, `/about`)
+- [ ] Category and year filters work; empty filter state displays properly
+- [ ] Every trophy/achievement/tournament card opens a valid `/hall-of-fame/[slug]` detail page
+- [ ] Linked champion avatars route to `/players/[slug]`
+- [ ] Shared `Timeline` component reads cleanly on `360px` mobile and desktop
+- [ ] `/about` sections render placeholder copy cleanly with no missing-section glitches
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 8 — Recruitment System (`/recruit`, `/recruit/thanks`)
+- [ ] All 3 form steps validate per step and preserve field values on Back/Next
+- [ ] Invalid fields show inline `aria-describedby` errors and focus moves to first invalid field
+- [ ] Valid submission persists record (dev `.data/` before Phase 10, Supabase `applications` after Phase 10) and redirects to `/recruit/thanks`
+- [ ] Direct visit or refresh handling on `/recruit/thanks` behaves as specified
+- [ ] Honeypot submission returns success-looking state without storing data
+- [ ] 4th submission within 1 hour from same IP is rejected by rate limit with friendly error
+- [ ] Completed end-to-end using keyboard only and at `360px` width
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 9 — Media & Highlights (`/media`)
+- [ ] Filter chips (`All`, `Images`, `Videos`, tournaments) filter gallery items accurately
+- [ ] Image lightbox opens inside `Modal`, navigates via arrow keys/swipe, closes on `ESC`, returns focus to trigger
+- [ ] Video items display thumbnail first; Network tab confirms no YouTube/TikTok iframe loads until clicked
+- [ ] Unsupported video hosts rejected by validation
+- [ ] Zero layout shift (CLS) on slow network throttling; `360px` layout clean
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 10 — Database Integration & Authentication
+- [ ] All public pages render seeded Supabase data (`is_demo = true`) with `USE_DEMO_DATA=false`
+- [ ] `USE_DEMO_DATA=true` cleanly toggles local demo mode
+- [ ] Unauthenticated visit to `/admin` redirects to `/login`
+- [ ] Wrong password returns generic error without disclosing account existence
+- [ ] Authenticated user without an `admin_profiles` row is signed out and shown "not authorized"
+- [ ] Sign out clears HTTP-only session cookie and revokes `/admin` access
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 11 — Admin Dashboard & CMS (`/admin/*`)
+- [ ] **11a Members:** create, edit, upload/crop 4:5 avatar, toggle featured/verified/gamer-of-month (single GOM enforced), deactivate/reactivate, delete with confirm, public `/players` updates immediately
+- [ ] **11b Leaders:** create, edit, up/down reorder, responsibilities list, member link, public `/leadership` updates
+- [ ] **11c Achievements & Tournaments:** create, edit, link members, upload cover, publish/featured toggles, public `/hall-of-fame` updates
+- [ ] **11d Media:** multi-image upload, validated video URLs, tags, publish toggle, delete cleans up storage object
+- [ ] **11e Applications (`admin`/`super`):** filter by status, private notes, status transitions, Convert to Member pre-fills form and updates notes, WhatsApp reply templates copy cleanly; **blocked for `editor`**
+- [ ] **11f Announcements:** create, markdown sanitized preview, pin, schedule `publish_at`, draft/publish toggle
+- [ ] **11g Site Settings (`admin`/`super`):** update slogan, about copy, requirements, social links, stats overrides; **blocked for `editor`**
+- [ ] **11h Users (`super_admin`):** invite admin, change role, remove user, cannot self-demote/delete last `super_admin`; **blocked for `editor` and `admin`**
+- [ ] **11i Audit Log & Demo Purge:** audit entries recorded per mutation; Demo Purge shows counts, requires `"PURGE DEMO"`, deletes only `is_demo = true` rows + files
+- [ ] Tested on mobile viewport / phone (bottom tab bar, single-column forms, unsaved-changes prompt)
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 12 — Advanced Features & Animation Polish
+- [ ] `/leaderboard` displays `member_leaderboard` rankings, podium, sortable columns, mobile cards, empty state
+- [ ] Admin Match Entry CRUD updates `/leaderboard`, player last-5 results, W/D/L strip, and homepage stats
+- [ ] Gamer of the Month displays on homepage
+- [ ] `/players/compare?a=...&b=...` compares two players and formations cleanly
+- [ ] Verified badge renders with explanatory tooltip
+- [ ] `prefers-reduced-motion` disables parallax, count-ups, and auto-advance; Lighthouse mobile Perf within 3 pts of Phase 4 baseline
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 13 — Security Audit & Hardening
+- [ ] `docs/SECURITY_AUDIT.md` completed with `pg_tables`/`pg_policies` output
+- [ ] Two-account isolation test (`anon` and `editor`) fails all forbidden reads/writes
+- [ ] `SUPABASE_SERVICE_ROLE_KEY` absent from client bundle; `"server-only"` present in `lib/supabase/admin.ts`
+- [ ] Login rate limit blocks >5 failed attempts per 15 min per IP hash
+- [ ] CSP and security headers active; fonts, images, Supabase, and video embeds work without console errors
+- [ ] `npm audit` shows zero unaddressed high/critical vulnerabilities
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 14 — Responsive & Accessibility Pass
+- [ ] All public and admin routes verified at `360`, `390`, `768`, `1024`, `1280`, `1536` px and phone landscape
+- [ ] Minimum `44×44` px tap targets verified on mobile
+- [ ] Full keyboard-only walkthrough completes without focus traps or invisible focus indicators
+- [ ] Screen reader / landmark / heading hierarchy / contrast AA checks pass across all routes
+- [ ] Route-by-route pass/fail matrix recorded below:
+
+| Route | 360px | Desktop | Keyboard | Contrast AA | Notes |
+|---|---|---|---|---|---|
+| `/` | | | | | |
+| `/about` | | | | | |
+| `/players` | | | | | |
+| `/players/[slug]` | | | | | |
+| `/players/compare` | | | | | |
+| `/leadership` | | | | | |
+| `/leadership/[slug]` | | | | | |
+| `/hall-of-fame` | | | | | |
+| `/hall-of-fame/[slug]` | | | | | |
+| `/media` | | | | | |
+| `/news` | | | | | |
+| `/news/[slug]` | | | | | |
+| `/leaderboard` | | | | | |
+| `/recruit` | | | | | |
+| `/login` | | | | | |
+| `/admin/*` | | | | | |
+
+---
+
+## Phase 15 — Automated Testing & Performance
+- [ ] `npm run test` (Vitest) passes all unit tests
+- [ ] Playwright E2E critical flows pass against isolated test DB
+- [ ] Lighthouse mobile targets met (Perf `90+`, A11y `95+`, BP `95+`, SEO `95+`, LCP `<2.5s`, CLS `<0.1`)
+- [ ] Per-route first-load JS bundle checked (`<= 200 kB` where practical)
+- [ ] `npm run ci` (`typecheck`, `lint`, `test`, `build`) passes cleanly
+
+**Notes / Sign-off:**
+- Date:
+
+---
+
+## Phase 16 — Deployment & Launch Gate
+- [ ] `docs/DEPLOYMENT.md`, `README.md`, and `docs/MAINTENANCE.md` created
+- [ ] Local production verification (`npm run build && npm run start` with prod flags) passes
+- [ ] Vercel env vars and Supabase Auth URLs configured
+- [ ] Live site tested on mobile phone (public pages, `/recruit` submission, `/login`, `/admin`)
+- [ ] Real clan data entered and Demo Purge executed
+- [ ] `sitemap.xml` and `robots.txt` verified on live domain
+
+**Launch Sign-off:**
+- Date:
+- URL:

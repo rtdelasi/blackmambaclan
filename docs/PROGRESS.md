@@ -1,0 +1,198 @@
+# BLACK MAMBA CLAN — Project Progress
+
+> Master tracker across all 16 build phases. Updated after every completed task.
+
+---
+
+## Completed
+
+- **Phase 1 (Planning & Architecture):**
+  - Inspected workspace (`docs/BLACK_MAMBA_CLAN_BUILD_GUIDE.md`, `public/brand/mainlogo.png`, `public/brand/bmclogo_transparent.png`).
+  - Reviewed full specification (Sections 1–19 + Appendices) and documented specification gaps/contradictions.
+  - Sampled pixel colors from both logo files (`#000000`–`#080808`, `#202020`–`#E0E0E0`, `#FFFFFF`, 100% pure monochrome `R=G=B`).
+  - Created `docs/DESIGN_BRIEF.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`, and `docs/TESTING.md`.
+
+- **Phase 2 (Project Setup & Tooling):**
+  - Scaffolded Next.js `16.5.0` (App Router, TypeScript strict, Tailwind CSS v4, ESLint, src-less `/app`).
+  - Installed approved dependencies plus `server-only` (documented in `docs/DECISIONS.md`) and dev tools (`vitest`, `@playwright/test`, `prettier`, `@types/node@^24`).
+  - Created architecture directories (`components/*`, `lib/*`, `supabase/*`), `.agents/rules/` (`00-workflow.md`–`30-design.md`), and `AGENTS.md`.
+  - Created `lib/supabase/{client,server,admin,middleware}.ts`, root `proxy.ts` (Next.js 16 middleware entrypoint), and `.env.example`.
+  - Added verbatim SQL migrations `supabase/migrations/001_core.sql`–`004_views.sql`.
+  - Added `typecheck`, `test`, `format` scripts and minimal `app/page.tsx` with server-side Supabase connection check.
+
+## In progress
+
+- **Phase 2 Checkpoint:** User manual steps pending — apply `001`–`004` SQL migrations in Supabase SQL Editor, create `.env.local`, create initial `super_admin` in `admin_profiles`, and verify `"DB connected"` on `/`.
+
+## Known issues
+
+- `docs/BLACK_MAMBA_CLAN_BUILD_GUIDE.md` is named `BLACK_MAMBA_CLAN_BUILD_GUIDE.md` rather than `docs/BUILD_GUIDE.md` referenced in phase prompts.
+- `public/brand/bmclogo_transparent.png` has a minor white clipping artifact on the left flank where the left gamepad icon was partially erased; `mainlogo.png` is intact and should be used as the clean source in Phase 3.
+- `002_rls.sql` grants `is_staff()` (`editor`) `for all` (including `DELETE`) on content tables, whereas Section 6/Phase 11 restrict deletion to `admin`/`super_admin` (preserved verbatim in Phase 2; fix proposed in Phase 2 report / Phase 13).
+- `001_core.sql` does not enforce single `is_gamer_of_month = true` at the DB level (no partial unique index yet).
+- `next.config.ts` sets `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` so Turbopack CSS/PostCSS loaders succeed on this Windows Node `v24.22.1` environment without child-process loopback `EACCES` errors.
+- Application rate-limit checks (`ip_hash`), login rate limiting (Phase 13), markdown sanitization (Phase 11f), and 4:5 avatar cropping (Phase 11a) require explicit implementation/decisions in their respective phases.
+
+## Demo data to remove before launch
+
+- *None created yet (demo data will be added in `lib/demo/*` during Phase 4, seeded with `is_demo = true` in Phase 10, and purged before launch in Phase 11/16).*
+
+---
+
+## Phase Checklist (All 16 Phases)
+
+### Phase 1 — Project planning, architecture, requirements
+- [x] Inspect project folder and report existing files
+- [x] Read `docs/BLACK_MAMBA_CLAN_BUILD_GUIDE.md` fully and document contradictions/gaps
+- [x] Study `public/brand/` logos and create `docs/DESIGN_BRIEF.md` with measured colors
+- [x] Create `docs/ARCHITECTURE.md`
+- [x] Create `docs/DECISIONS.md`
+- [x] Create `docs/PROGRESS.md` (with all 16 phases)
+- [x] Create `docs/TESTING.md` (manual test template)
+- [ ] **Checkpoint:** User reviews `docs/DESIGN_BRIEF.md` and confirms open questions
+
+### Phase 2 — Project setup and technology configuration
+- [x] Scaffold Next.js (App Router, TypeScript strict, Tailwind, ESLint, src-less `/app`) preserving `docs/` and `public/brand/`
+- [x] Install approved dependencies (`@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `motion`, `lucide-react`, `clsx`, `tailwind-merge`, plus `server-only` justified in `docs/DECISIONS.md` and dev tools `vitest`, `@playwright/test`, `prettier`)
+- [x] Create project directory structure (`components/*`, `lib/*`, `supabase/*`)
+- [x] Install `.agents/rules/` (`00-workflow.md`, `10-quality.md`, `20-data.md`, `30-design.md`) and `AGENTS.md`
+- [x] Create Supabase helpers (`lib/supabase/client.ts`, `server.ts`, `admin.ts`, `middleware.ts`, root `proxy.ts`) and `.env.example`
+- [x] Add SQL migrations (`001_core.sql` to `004_views.sql`) verbatim and report any real bugs
+- [x] Add `typecheck`, `test`, and `format` npm scripts
+- [x] Build minimal `app/page.tsx` with server-side Supabase connection check ("DB connected")
+- [x] Initialize git repository, `.gitignore`, and initial commit
+- [ ] **Checkpoint:** Apply SQL migrations in Supabase, configure `.env.local`, create initial `super_admin`, verify `npm run build` and DB check
+
+### Phase 3 — Design system and global styling
+- [ ] Confirm/adjust color tokens from `public/brand/` logo and update `Final tokens` in `docs/DESIGN_BRIEF.md`
+- [ ] Generate optimized logo variants (header, favicon, `1200×630` OG image) and wire metadata
+- [ ] Define CSS variables in `app/globals.css` and map into Tailwind (dark theme only)
+- [ ] Configure `next/font` (`Barlow Condensed`, `Inter`, `JetBrains Mono`) and `clamp()` type scale
+- [ ] Build tokenized primitives in `components/ui/` (Button, Card, Badge, Tag, Form inputs, Modal, Toast, Skeleton, SectionHeader, StatTile, Avatar, EmptyState, ErrorState, Container, Section)
+- [ ] Build `cn()`, `Reveal`, and `useReducedMotion` utilities
+- [ ] Add reusable lightweight global background treatment
+- [ ] Build `app/(dev)/styleguide/page.tsx` (returns 404 in production) and verify AA contrast (`4.5:1+`)
+- [ ] **Checkpoint:** Verify `/styleguide` at `360px`, `768px`, `1280px`, keyboard focus rings, modal ESC, and zero horizontal overflow
+
+### Phase 4 — Navigation, layout, and homepage
+- [ ] Create clearly flagged demo data in `lib/demo/*` (`isDemo: true`) and typed async stubs in `lib/queries/*`
+- [ ] Build `app/(public)/layout.tsx` (sticky header, active states, mobile slide-over menu with focus trap, footer with unlisted Admin link)
+- [ ] Build homepage sections (Hero with logo glow & CTAs, Animated stats strip, About teaser, Featured players carousel, Leadership strip, Hall of Fame teaser, Latest news, Media highlights, Recruitment banner)
+- [ ] Create minimal placeholder routes for unbuilt sitemap pages (non-404 in production, tracked here)
+- [ ] Add SEO metadata, Open Graph, `sitemap.ts`, `robots.ts`
+- [ ] Add `loading.tsx`, `error.tsx`, and `not-found.tsx` boundaries
+- [ ] Verify `next/image` sizing, priority on hero logo only, and Lighthouse mobile baseline
+- [ ] **Checkpoint:** Test all homepage/footer links on mobile and confirm stats animate once
+
+### Phase 5 — Gamers portfolio and individual profiles
+- [ ] Implement `lib/queries/members.ts` (`getMembers`, `getMemberBySlug`, `getFeaturedMembers`, `getAdjacentMembers`) with explicit column lists
+- [ ] Build `/players` with sticky URL-synced filters (search, role, playstyle, status, sort), `1/2/3/4` grid, pagination/load more (12/page), skeleton, empty state
+- [ ] Build/extend single `PlayerCard` (`4:5` avatar + monogram fallback, badges, hover/focus formation reveal)
+- [ ] Build `/players/[slug]` (hero, stat tiles, bio, achievements, trophies, social links, prev/next, metadata/OG, 404 handling)
+- [ ] Build SVG `FormationPitch` component
+- [ ] Connect homepage Featured Players carousel to `getFeaturedMembers()`
+- [ ] **Checkpoint:** Verify URL filter sharing, invalid slug 404, keyboard navigation, and `360px` layout
+
+### Phase 6 — Leadership portfolio
+- [ ] Implement `lib/queries/leaders.ts` (`getLeaders`, `getLeaderBySlug`)
+- [ ] Build `/leadership` with top-leader spotlight, leader grid, and SVG hierarchy diagram from live data
+- [ ] Build `/leadership/[slug]` (bio, responsibilities, experience, achievements, pull-quote statement, linked player profile, prev/next, 404/OG)
+- [ ] Connect homepage `LeadershipStrip` to `getLeaders()`
+- [ ] **Checkpoint:** Verify graceful degradation when optional fields are omitted
+
+### Phase 7 — Achievements and Hall of Fame
+- [ ] Implement `lib/queries/achievements.ts` (achievements, tournaments, linked members, timeline)
+- [ ] Build `/hall-of-fame` (trophy counter, Champion Spotlight, filterable Trophy Cabinet, shared `Timeline`, Featured Rivalries, Champions list)
+- [ ] Build `/hall-of-fame/[slug]` detail view with linked members and related media
+- [ ] Build `/about` using `lib/demo/about.ts` and shared hierarchy/timeline components
+- [ ] Add metadata, Open Graph, and empty states
+- [ ] **Checkpoint:** Verify every trophy opens a working detail page and timeline reads cleanly at `360px`
+
+### Phase 8 — Recruitment system
+- [ ] Create shared Zod schema in `lib/validation/application.ts` matching `applications` table constraints
+- [ ] Build `/recruit` with requirements/expectations (`lib/demo/recruitment.ts`), eligibility checklist, and 3-step form (React Hook Form + `zodResolver` + review screen)
+- [ ] Build `submitApplication` Server Action (Zod re-validation, honeypot, `ip_hash` rate limit 3/hr, control-char stripping, dev-only `.data/` fallback disabled in production)
+- [ ] Build `/recruit/thanks` with direct-visit redirect guard
+- [ ] Verify accessibility (`aria-describedby`, autocomplete, `inputmode`, touch targets)
+- [ ] **Checkpoint:** Test valid submission, validation errors, honeypot, and 4th-attempt rate limit
+
+### Phase 9 — Media and highlights
+- [ ] Implement `lib/queries/media.ts` (`getMedia`, `getFeaturedMedia`) and `lib/validation/media.ts` (allowed YouTube/TikTok hosts)
+- [ ] Build `/media` with filter chips, masonry-style responsive grid, fixed-ratio lazy thumbnails, and load more
+- [ ] Build image lightbox inside shared `Modal` (keyboard arrows, swipe, ESC, focus return)
+- [ ] Build privacy-friendly click-to-load video modal (no iframe loaded until clicked)
+- [ ] Update homepage media highlights
+- [ ] **Checkpoint:** Verify lightbox keyboard/swipe and Network tab confirms zero preloaded video iframes
+
+### Phase 10 — Database integration and authentication
+- [ ] Generate or write `lib/supabase/types.ts` from SQL migrations
+- [ ] Reimplement `lib/queries/*` against Supabase with identical signatures, explicit columns, camelCase mappers, and `USE_DEMO_DATA` flag
+- [ ] Create idempotent `supabase/seed/demo_seed.sql` (`is_demo = true`) and `npm run seed:demo`
+- [ ] Move slogan, about copy, recruitment requirements, social links, and stats overrides into `site_settings` (`lib/queries/settings.ts`)
+- [ ] Build `/login` (email/password + optional Google PKCE), `signIn`/`signOut` actions, `middleware.ts` `/admin/**` guard, `lib/auth.ts` (`requireStaff`, `requireAdmin`, `requireSuper`), and non-staff auto sign-out
+- [ ] Build placeholder `/admin` dashboard showing admin name, role, and sign-out
+- [ ] Document `revalidatePath`/`revalidateTag` strategy in `docs/ARCHITECTURE.md`
+- [ ] **Checkpoint:** Verify live DB rendering, `USE_DEMO_DATA` toggle, `/admin` protection, and auth rejection for non-staff users
+
+### Phase 11 — Admin dashboard and content management
+- [ ] Build Admin shared foundation (responsive sidebar + mobile bottom tab bar, role-aware nav, `DataTable`, `FormShell`, `ConfirmDialog`, `ImageUploader` with 4:5 crop & cleanup, `SlugField`, `StatusBadge`, audit logging, revalidation)
+- [ ] **11a** Members CRUD, deactivate/reactivate, featured/verified/gamer-of-month toggles, reorder, avatar upload, achievement links
+- [ ] **11b** Leaders CRUD, up/down reorder, responsibilities list, member link
+- [ ] **11c** Achievements and tournaments CRUD, member multi-select, cover upload, publish/featured toggles
+- [ ] **11d** Media CRUD (multi-image upload, validated video links, tags, publish toggle, storage cleanup)
+- [ ] **11e** Applications review (`admin`/`super` only): filters, status workflow, private notes, one-click Convert to Member, WhatsApp reply templates
+- [ ] **11f** Announcements CRUD: sanitized markdown preview, pin, scheduled `publish_at`, draft/publish
+- [ ] **11g** Site settings editor (`admin`/`super` only): slogan, clan info, about copy, requirements, socials, stats overrides
+- [ ] **11h** Users management (`super_admin` only): invite admin, change role, remove (last super-admin guard)
+- [ ] **11i** Audit log viewer (`admin`/`super`) and Demo data purge (`super_admin` only, `"PURGE DEMO"` confirmation + storage cleanup)
+- [ ] **Checkpoint:** Create/edit/deactivate member from phone, verify immediate public update, confirm editor cannot access `/admin/applications`
+
+### Phase 12 — Advanced features and animations
+- [ ] Build `/leaderboard` from `member_leaderboard` (sortable, top 3 podium, mobile card layout, empty state)
+- [ ] Build admin Match Entry CRUD + player profile last-5 results and W/D/L form strip
+- [ ] Build Gamer of the Month homepage spotlight
+- [ ] Build `/players/compare?a=slug&b=slug` side-by-side stat & formation view
+- [ ] Display `is_verified` badge consistently with explanatory tooltip
+- [ ] Polish animations (scroll reveal, staggered cards, single count-up, page fade `<300ms`, hover lift, nav underline, shimmer) honoring `prefers-reduced-motion`
+- [ ] **Checkpoint:** Enter 3 matches in admin and confirm leaderboard, form strip, and homepage stats update
+
+### Phase 13 — Security, validation, and error handling
+- [ ] Run RLS audit against `pg_tables`/`pg_policies` and verify no unintended public/editor access
+- [ ] Execute and document two-account RLS isolation test (visitor & editor vs. restricted tables)
+- [ ] Audit codebase & client bundle for `SUPABASE_SERVICE_ROLE_KEY` and `"server-only"` isolation
+- [ ] Audit server-side Zod validation, URL protocols, slug regex, and markdown sanitization
+- [ ] Verify upload MIME/size limits, randomized filenames, and SVG blocking
+- [ ] Verify application rate limit and add login rate limiting (5 failed attempts / IP hash / 15 min)
+- [ ] Configure security headers in `next.config` (CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`)
+- [ ] Verify error boundaries and sanitized server error responses
+- [ ] Run `npm audit` and resolve high/critical issues
+- [ ] Write `docs/SECURITY_AUDIT.md`
+- [ ] **Checkpoint:** All two-account forbidden actions fail in `docs/SECURITY_AUDIT.md` and CSP breaks no assets
+
+### Phase 14 — Responsive optimization and accessibility
+- [ ] Responsive pass across all public and admin routes (`360px`, `390px`, `768px`, `1024px`, `1280px`, `1536px` + mobile landscape)
+- [ ] Accessibility pass (landmarks, heading hierarchy, focus styles, skip link, alt text, form labels/errors, `aria-live`, modal focus traps, keyboard navigation)
+- [ ] Contrast audit (WCAG 2.2 AA: `4.5:1` text, `3:1` large text/UI)
+- [ ] Motion audit (`prefers-reduced-motion`) and touch audit (no hover-only info)
+- [ ] Document route-by-route pass/fail table and fixes in `docs/TESTING.md`
+- [ ] **Checkpoint:** Full keyboard-only and real-phone walkthrough without traps or overflow
+
+### Phase 15 — Testing, debugging, performance optimization
+- [ ] Write Vitest unit tests (Zod schemas, slug generator, `ip_hash`, leaderboard math, query mappers)
+- [ ] Write Playwright E2E tests (home, roster filters, profile, recruit valid/invalid, login, admin member flow, editor role block)
+- [ ] Run Lighthouse mobile audits (Home, Players, Profile, Hall of Fame, Media) and meet targets (Perf 90+, A11y 95+, BP 95+, SEO 95+, LCP < 2.5s, CLS < 0.1)
+- [ ] Audit per-route first-load JS bundle (`<= 200 kB` where practical)
+- [ ] Add database indexes for observed slow queries and eliminate N+1 patterns
+- [ ] Complete bug bash across all `docs/TESTING.md` checklists and add `npm run ci` script
+- [ ] **Checkpoint:** `npm run ci` and Playwright suite green; Lighthouse targets met
+
+### Phase 16 — Deployment and production readiness
+- [ ] Create `docs/DEPLOYMENT.md` (Vercel env vars, Supabase Auth URLs, email, storage, migrations)
+- [ ] Verify production flags (`USE_DEMO_DATA=false`, `.data` fallback disabled, `/styleguide` 404, no sensitive logs)
+- [ ] Finalize canonical URLs, `sitemap.xml`, `robots.txt` (disallow `/admin`, `/login`), OG image, favicon, manifest
+- [ ] Generate launch content checklist (all remaining demo/placeholder strings)
+- [ ] Document database/storage backup and restore steps
+- [ ] Document lightweight Vercel/Supabase monitoring
+- [ ] Write repository `README.md` and `docs/MAINTENANCE.md`
+- [ ] Verify `npm run ci` and local production run (`npm run build && npm run start`)
+- [ ] **Checkpoint (Launch Gate):** Live URL verified on phone, admin login works, recruit writes to prod DB, demo data purged, sitemap/robots verified
