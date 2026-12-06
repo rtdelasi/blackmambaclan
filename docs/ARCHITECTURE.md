@@ -84,7 +84,7 @@ Src-less Next.js App Router layout at the repository root:
   demo/                      # Phase 4–9 clearly flagged demo data (isDemo: true)
   utils/                     # cn(), slugify, ip_hash, sanitizers, formatters
 /supabase
-  migrations/                # 001_core.sql, 002_rls.sql, 003_storage.sql, 004_views.sql (+ Phase 13/15 additions)
+  migrations/                # 001_core.sql .. 005_grants.sql (+ Phase 13/15 additions)
   seed/                      # demo_seed.sql (is_demo = true, idempotent upsert)
 /docs                        # BLACK_MAMBA_CLAN_BUILD_GUIDE.md + planning/audit/testing docs
 /public/brand                # Logo master & transparent assets

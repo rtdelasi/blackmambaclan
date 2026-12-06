@@ -17,12 +17,12 @@
   - Installed approved dependencies plus `server-only` (documented in `docs/DECISIONS.md`) and dev tools (`vitest`, `@playwright/test`, `prettier`, `@types/node@^24`).
   - Created architecture directories (`components/*`, `lib/*`, `supabase/*`), `.agents/rules/` (`00-workflow.md`–`30-design.md`), and `AGENTS.md`.
   - Created `lib/supabase/{client,server,admin,middleware}.ts`, root `proxy.ts` (Next.js 16 middleware entrypoint), and `.env.example`.
-  - Added verbatim SQL migrations `supabase/migrations/001_core.sql`–`004_views.sql`.
+  - Added verbatim SQL migrations `supabase/migrations/001_core.sql`–`004_views.sql`, plus `supabase/migrations/005_grants.sql` for least-privilege `anon`/`authenticated` table and view grants.
   - Added `typecheck`, `test`, `format` scripts and minimal `app/page.tsx` with server-side Supabase connection check.
 
 ## In progress
 
-- **Phase 2 Checkpoint:** User manual steps pending — apply `001`–`004` SQL migrations in Supabase SQL Editor, create `.env.local`, create initial `super_admin` in `admin_profiles`, and verify `"DB connected"` on `/`.
+- **Phase 2 Checkpoint:** User manual steps pending — apply `005_grants.sql` in Supabase SQL Editor (after `001`–`004`), confirm `"DB connected"` on `/`, and verify Phase 1 `DESIGN_BRIEF.md` review.
 
 ## Known issues
 
@@ -57,7 +57,7 @@
 - [x] Create project directory structure (`components/*`, `lib/*`, `supabase/*`)
 - [x] Install `.agents/rules/` (`00-workflow.md`, `10-quality.md`, `20-data.md`, `30-design.md`) and `AGENTS.md`
 - [x] Create Supabase helpers (`lib/supabase/client.ts`, `server.ts`, `admin.ts`, `middleware.ts`, root `proxy.ts`) and `.env.example`
-- [x] Add SQL migrations (`001_core.sql` to `004_views.sql`) verbatim and report any real bugs
+- [x] Add SQL migrations (`001_core.sql` to `004_views.sql` verbatim, plus `005_grants.sql` for missing `anon`/`authenticated` `GRANT` permissions) and report any real bugs
 - [x] Add `typecheck`, `test`, and `format` npm scripts
 - [x] Build minimal `app/page.tsx` with server-side Supabase connection check ("DB connected")
 - [x] Initialize git repository, `.gitignore`, and initial commit
