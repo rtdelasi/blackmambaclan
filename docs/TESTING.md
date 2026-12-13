@@ -17,9 +17,9 @@
 
 ## Phase 2 — Project Setup & Database Connection
 - [x] `npm run typecheck`, `npm run lint`, and `npm run build` pass
-- [ ] `001_core.sql` – `004_views.sql` applied in order in Supabase SQL Editor without errors
-- [ ] Initial `super_admin` row inserted into `admin_profiles`
-- [ ] `npm run dev` renders `/` with `DB connected` (currently shows readable missing-env message until `.env.local` is created)
+- [x] `001_core.sql` – `004_views.sql` (plus `005_grants.sql`) applied in order in Supabase SQL Editor without errors
+- [x] Initial `super_admin` row inserted into `admin_profiles`
+- [x] `npm run dev` / `npm run start` renders `/` with `DB connected`
 - [x] `.env.local` is git-ignored; `.env.example` contains variable names only
 
 **Notes / Sign-off:**
@@ -28,12 +28,12 @@
 ---
 
 ## Phase 3 — Design System & Style Guide (`/styleguide`)
-- [ ] `/styleguide` renders cleanly at `360px`, `768px`, `1280px` with zero horizontal overflow
-- [ ] Production build returns `404` for `/styleguide`
-- [ ] Color tokens in `app/globals.css` match `docs/DESIGN_BRIEF.md` (`Final tokens`)
-- [ ] Text/background contrast ratios meet WCAG 2.2 AA (`4.5:1+` normal text, `3:1+` large/UI)
-- [ ] Keyboard `Tab` focus rings visible on all controls; `Modal` closes via `ESC` and restores focus
-- [ ] `prefers-reduced-motion` disables/reduces animations
+- [x] `/styleguide` renders cleanly at `360px`, `768px`, `1280px` with zero horizontal overflow (verified via headless Chrome/Playwright)
+- [x] Production build returns `404` for `/styleguide` (verified via `npm run start`)
+- [x] Color tokens in `app/globals.css` match `docs/DESIGN_BRIEF.md` (`Final tokens`)
+- [x] Text/background contrast ratios meet WCAG 2.2 AA (`4.5:1+` normal text, `3:1+` large/UI — lowest is `5.29:1`)
+- [ ] Keyboard `Tab` focus rings visible on all controls on user's laptop/phone; `Modal` closes via `ESC` (automated ESC verified)
+- [ ] `prefers-reduced-motion` disables/reduces animations (manual OS toggle check)
 
 **Notes / Sign-off:**
 - Date:
@@ -41,13 +41,13 @@
 ---
 
 ## Phase 4 — Layout, Navigation & Homepage
-- [ ] Sticky header, active link state, and scroll opacity transition work
-- [ ] Mobile slide-over menu traps focus, locks body scroll, and operates by keyboard
-- [ ] All header, hero CTA, section, and footer links resolve (no 404s, no dead buttons)
-- [ ] Animated stats strip counts up once on view (respects `prefers-reduced-motion`)
-- [ ] Featured players carousel supports keyboard arrows and touch swipe
-- [ ] Tested at `360px`, `768px`, `1280px` and on a physical phone
-- [ ] Lighthouse mobile baseline recorded: Perf ___ / A11y ___ / BP ___ / SEO ___
+- [x] Sticky header, active link state, and scroll opacity transition work
+- [x] Mobile slide-over menu traps focus, locks body scroll, and operates by keyboard (`Enter` + `Escape` focus restore verified)
+- [x] All header, hero CTA, section, and footer links resolve (all 18 routes + `sitemap.xml` + `robots.txt` returned HTTP `200`)
+- [ ] Animated stats strip counts up once on view (respects `prefers-reduced-motion`) — *verify manually on scroll*
+- [ ] Featured players carousel supports keyboard arrows and touch swipe — *verify manually on phone*
+- [x] Tested at `360px`, `768px`, `1280px` with zero horizontal overflow (`scrollWidth === innerWidth`)
+- [ ] Tested on a physical phone + Lighthouse mobile baseline recorded: Perf ___ / A11y ___ / BP ___ / SEO ___
 
 **Notes / Sign-off:**
 - Date:

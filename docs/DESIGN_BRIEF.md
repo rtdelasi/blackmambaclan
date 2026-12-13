@@ -102,6 +102,28 @@ The logo's anatomy directly dictates the site's visual system:
 
 ---
 
-## 6. Final Tokens (To Be Locked in Phase 3)
+## 6. Final Tokens (Locked in Phase 3)
 
-- *Reserved for Phase 3 brand-sampling confirmation, contrast audit (`4.5:1+`), and optimized asset generation (`header`, `favicon`, `1200×630 OG image`).*
+Locked in [app/globals.css](file:///c:/Users/rdtam/blackmambaclan/app/globals.css) and mapped to Tailwind v4 `@theme inline`, derived directly from the pure neutral monochrome palette of `public/brand/mainlogo.png`:
+
+| Token | Final Value | Role | WCAG 2.2 AA Contrast vs `--bg` (`#050506`) / `--surface-3` (`#19191c`) |
+|---|---|---|---|
+| `--bg` | `#050506` | Page background | — |
+| `--surface-1` | `#0b0b0c` | Raised sections | — |
+| `--surface-2` | `#121214` | Cards & panels | — |
+| `--surface-3` | `#19191c` | Hover / elevated surfaces | — |
+| `--border` | `#26262a` | Hairline dividers | — |
+| `--border-strong` | `#3a3a40` | Focus / elevated borders | — |
+| `--white` | `#f5f6f7` | Primary text | `18.83:1` / `16.21:1` |
+| `--silver` | `#c8cacc` | Secondary text, icons | `12.39:1` / `10.67:1` |
+| `--muted` | `#8d9299` | Tertiary labels | `6.50:1` / `5.60:1` |
+| `--accent` | `#ffffff` | Crest white highlight | `20.37:1` / `17.54:1` |
+| `--on-accent` | `#050506` | Primary button foreground | `18.83:1` on `#f5f6f7` |
+| `--glow` | `rgba(255, 255, 255, 0.28)` | Hero, featured cards, focus/hover | — |
+| `--danger` | `#f05a5f` | Error states only | `6.14:1` / `5.29:1` |
+| `--success` | `#30a46c` | Success states only | `6.45:1` / `5.56:1` |
+
+**Optimized Brand Assets Generated (Phase 3):**
+- `public/brand/logo-header.png` (`128×128` transparent mark extracted from `mainlogo.png` with both gamepad icons intact)
+- `public/brand/og-image.png` (`1200×630` Open Graph card on `#050506` with subtle silver halo)
+- `app/icon.png` (`64×64`), `app/apple-icon.png` (`180×180`), and `app/favicon.ico` (`48×48`) wired in `app/layout.tsx` metadata.

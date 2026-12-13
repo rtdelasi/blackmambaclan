@@ -20,9 +20,21 @@
   - Added verbatim SQL migrations `supabase/migrations/001_core.sql`–`004_views.sql`, plus `supabase/migrations/005_grants.sql` for least-privilege `anon`/`authenticated` table and view grants.
   - Added `typecheck`, `test`, `format` scripts and minimal `app/page.tsx` with server-side Supabase connection check.
 
+- **Phase 3 (Design System & Global Styling):**
+  - Locked pure monochrome brand tokens in `app/globals.css` and `docs/DESIGN_BRIEF.md` (WCAG 2.2 AA verified `>= 5.29:1` across all surfaces).
+  - Generated `public/brand/logo-header.png` (`128×128`), `public/brand/og-image.png` (`1200×630`), `app/icon.png`, `app/apple-icon.png`, and `app/favicon.ico`; wired `Barlow Condensed`, `Inter`, `JetBrains Mono`, icons, and OG metadata in `app/layout.tsx`.
+  - Built `lib/utils/{cn,useReducedMotion}.ts` and full tokenized UI primitive set in `components/ui/*` (`Button`, `Card`, `Badge`, `Tag`, `FormField`/`Label`/`Input`/`Textarea`/`Select`/`Checkbox`, `Modal`, `Toast`, `Skeleton`, `SectionHeader`, `StatTile`, `Avatar`, `EmptyState`, `ErrorState`, `Container`, `Section`, `Reveal`, `AmbientBackground`).
+  - Built `app/(dev)/styleguide/page.tsx` with `NODE_ENV === "production"` 404 guard (verified HTTP 404 in `npm run start`, plus `360px`/`768px`/`1280px` Playwright checks).
+
+- **Phase 4 (Navigation, Layout & Homepage):**
+  - Created `lib/demo/*` (`12` members, `5` leaders, `6` achievements, `4` tournaments, `6` media items, `4` announcements, `site_settings`, `clan_stats`, all `isDemo: true`) and typed query functions in `lib/queries/*` + `lib/utils/format.ts`.
+  - Built `app/(public)/layout.tsx`, sticky `Header` (scroll opacity, active states, keyboard-accessible mobile slide-over drawer with focus trap + body scroll lock), `Footer` (columns, social links, subtle `/admin` link), and `PageHeader`.
+  - Built complete homepage (`app/(public)/page.tsx`) with `Hero`, `StatsStrip` (single count-up on view), `AboutTeaser`, `FeaturedPlayers` carousel (keyboard + swipe + reusable `PlayerCard`), `LeadershipStrip`, `HallOfFamePreview`, `NewsPreview`, `MediaPreview`, and `RecruitBanner`.
+  - Added placeholder pages for all remaining sitemap routes (`PlaceholderPage`), `loading.tsx`, `error.tsx`, `not-found.tsx`, `sitemap.ts`, and `robots.ts`.
+
 ## In progress
 
-- **Phase 2 Checkpoint:** User manual steps pending — apply `005_grants.sql` in Supabase SQL Editor (after `001`–`004`), confirm `"DB connected"` on `/`, and verify Phase 1 `DESIGN_BRIEF.md` review.
+- **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
 
 ## Known issues
 
@@ -35,7 +47,17 @@
 
 ## Demo data to remove before launch
 
-- *None created yet (demo data will be added in `lib/demo/*` during Phase 4, seeded with `is_demo = true` in Phase 10, and purged before launch in Phase 11/16).*
+<!-- DEMO DATA: REMOVE BEFORE LAUNCH -->
+- **Demo modules (`lib/demo/*` — all `isDemo: true`):**
+  - `lib/demo/members.ts` (12 fictional members)
+  - `lib/demo/leaders.ts` (5 fictional leaders)
+  - `lib/demo/achievements.ts` (4 tournaments, 6 achievements)
+  - `lib/demo/media.ts` (6 media items)
+  - `lib/demo/news.ts` (4 announcements)
+  - `lib/demo/site.ts` (`STRIKE FIRST. STRIKE CLEAN.` placeholder slogan, intro/about copy, social links, clan stats)
+- **Placeholder routes (`PlaceholderPage` — replace in Phases 5–12):**
+  - `/about`, `/players`, `/players/[slug]`, `/leadership`, `/leadership/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
+<!-- /DEMO DATA -->
 
 ---
 
@@ -61,27 +83,27 @@
 - [x] Add `typecheck`, `test`, and `format` npm scripts
 - [x] Build minimal `app/page.tsx` with server-side Supabase connection check ("DB connected")
 - [x] Initialize git repository, `.gitignore`, and initial commit
-- [ ] **Checkpoint:** Apply SQL migrations in Supabase, configure `.env.local`, create initial `super_admin`, verify `npm run build` and DB check
+- [x] **Checkpoint:** Apply SQL migrations in Supabase, configure `.env.local`, create initial `super_admin`, verify `npm run build` and DB check
 
 ### Phase 3 — Design system and global styling
-- [ ] Confirm/adjust color tokens from `public/brand/` logo and update `Final tokens` in `docs/DESIGN_BRIEF.md`
-- [ ] Generate optimized logo variants (header, favicon, `1200×630` OG image) and wire metadata
-- [ ] Define CSS variables in `app/globals.css` and map into Tailwind (dark theme only)
-- [ ] Configure `next/font` (`Barlow Condensed`, `Inter`, `JetBrains Mono`) and `clamp()` type scale
-- [ ] Build tokenized primitives in `components/ui/` (Button, Card, Badge, Tag, Form inputs, Modal, Toast, Skeleton, SectionHeader, StatTile, Avatar, EmptyState, ErrorState, Container, Section)
-- [ ] Build `cn()`, `Reveal`, and `useReducedMotion` utilities
-- [ ] Add reusable lightweight global background treatment
-- [ ] Build `app/(dev)/styleguide/page.tsx` (returns 404 in production) and verify AA contrast (`4.5:1+`)
+- [x] Confirm/adjust color tokens from `public/brand/` logo and update `Final tokens` in `docs/DESIGN_BRIEF.md`
+- [x] Generate optimized logo variants (header, favicon, `1200×630` OG image) and wire metadata
+- [x] Define CSS variables in `app/globals.css` and map into Tailwind (dark theme only)
+- [x] Configure `next/font` (`Barlow Condensed`, `Inter`, `JetBrains Mono`) and `clamp()` type scale
+- [x] Build tokenized primitives in `components/ui/` (Button, Card, Badge, Tag, Form inputs, Modal, Toast, Skeleton, SectionHeader, StatTile, Avatar, EmptyState, ErrorState, Container, Section)
+- [x] Build `cn()`, `Reveal`, and `useReducedMotion` utilities
+- [x] Add reusable lightweight global background treatment
+- [x] Build `app/(dev)/styleguide/page.tsx` (returns 404 in production) and verify AA contrast (`4.5:1+`)
 - [ ] **Checkpoint:** Verify `/styleguide` at `360px`, `768px`, `1280px`, keyboard focus rings, modal ESC, and zero horizontal overflow
 
 ### Phase 4 — Navigation, layout, and homepage
-- [ ] Create clearly flagged demo data in `lib/demo/*` (`isDemo: true`) and typed async stubs in `lib/queries/*`
-- [ ] Build `app/(public)/layout.tsx` (sticky header, active states, mobile slide-over menu with focus trap, footer with unlisted Admin link)
-- [ ] Build homepage sections (Hero with logo glow & CTAs, Animated stats strip, About teaser, Featured players carousel, Leadership strip, Hall of Fame teaser, Latest news, Media highlights, Recruitment banner)
-- [ ] Create minimal placeholder routes for unbuilt sitemap pages (non-404 in production, tracked here)
-- [ ] Add SEO metadata, Open Graph, `sitemap.ts`, `robots.ts`
-- [ ] Add `loading.tsx`, `error.tsx`, and `not-found.tsx` boundaries
-- [ ] Verify `next/image` sizing, priority on hero logo only, and Lighthouse mobile baseline
+- [x] Create clearly flagged demo data in `lib/demo/*` (`isDemo: true`) and typed async stubs in `lib/queries/*`
+- [x] Build `app/(public)/layout.tsx` (sticky header, active states, mobile slide-over menu with focus trap, footer with unlisted Admin link)
+- [x] Build homepage sections (Hero with logo glow & CTAs, Animated stats strip, About teaser, Featured players carousel, Leadership strip, Hall of Fame teaser, Latest news, Media highlights, Recruitment banner)
+- [x] Create minimal placeholder routes for unbuilt sitemap pages (non-404 in production, tracked here)
+- [x] Add SEO metadata, Open Graph, `sitemap.ts`, `robots.ts`
+- [x] Add `loading.tsx`, `error.tsx`, and `not-found.tsx` boundaries
+- [x] Verify `next/image` sizing, priority on hero logo only (Lighthouse mobile baseline pending manual/Phase 15 run)
 - [ ] **Checkpoint:** Test all homepage/footer links on mobile and confirm stats animate once
 
 ### Phase 5 — Gamers portfolio and individual profiles
