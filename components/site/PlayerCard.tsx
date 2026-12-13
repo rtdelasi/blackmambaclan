@@ -25,6 +25,17 @@ export function PlayerCard({ member }: { member: MemberRecord }) {
             featured={member.isFeatured}
           />
 
+          {member.favoriteFormation && (
+            <div className="absolute inset-x-1 bottom-1 flex translate-y-2 items-center justify-between border-t border-border bg-bg/90 px-3 py-2 text-xs text-silver opacity-0 transition-[opacity,transform,color] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-hover:text-white group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:text-white motion-reduce:transition-none">
+              <span className="font-mono uppercase tracking-wider text-muted">
+                Favorite formation
+              </span>
+              <span className="font-mono font-semibold">
+                {member.favoriteFormation}
+              </span>
+            </div>
+          )}
+
           <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
             {member.isVerified && (
               <span
@@ -45,17 +56,6 @@ export function PlayerCard({ member }: { member: MemberRecord }) {
               </span>
             )}
           </div>
-
-          {member.favoriteFormation && (
-            <div className="mt-2 flex items-center justify-between border-t border-border pt-2.5 text-xs text-silver transition-colors group-hover:text-white group-focus-visible:text-white">
-              <span className="font-mono uppercase tracking-wider text-muted">
-                Formation
-              </span>
-              <span className="font-mono font-semibold">
-                {member.favoriteFormation}
-              </span>
-            </div>
-          )}
         </div>
 
         <div className="mt-3 flex flex-1 flex-col justify-between gap-3">

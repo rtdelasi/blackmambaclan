@@ -55,17 +55,20 @@
 ---
 
 ## Phase 5 — Roster & Player Profiles (`/players`, `/players/[slug]`)
-- [ ] Search by username debounces and updates results
-- [ ] Role, playstyle, status filters and sort update URL query string
-- [ ] Reloading or pasting a filtered URL in a new tab restores identical results
-- [ ] Empty filter state renders with working "Clear filters" button
-- [ ] Missing `avatar_url` falls back to initials monogram; private fields (`full_name`, hidden `efootball_id`) not exposed
-- [ ] Invalid `/players/[slug]` renders `not-found` page
-- [ ] Formation SVG renders known formations and hides gracefully if unknown
-- [ ] Tested at `360px` and keyboard-only
+- [x] Search by username debounces and updates results
+- [x] Role and playstyle filters update the URL and results
+- [x] Status filter and sort update the URL query string
+- [x] Reloading or pasting a filtered URL in a new tab restores identical results; browser back/forward restores prior filters
+- [x] Empty filter state renders with working "Clear filters" button
+- [x] Missing `avatar_url` falls back to initials monogram; `full_name` is not selected and eFootball ID is gated by `show_game_id` (source verified)
+- [x] Invalid `/players/[slug]` returns HTTP `404`
+- [x] Formation SVG renders known formations; unknown formations return no diagram (source guard verified)
+- [x] Tested at `360px` with no horizontal overflow and keyboard-only tab traversal
+- [x] Profile pages hydrate without browser page errors in production
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-13
+- Production browser QA: search `a`, role/playstyle combination, status/sort URL updates and reload restore, back/forward, empty state/clear, profile content/social-link safety, invalid slug `404`, `360px` overflow, and keyboard traversal verified.
 
 ---
 

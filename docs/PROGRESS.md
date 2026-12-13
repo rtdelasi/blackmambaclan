@@ -32,6 +32,13 @@
   - Built complete homepage (`app/(public)/page.tsx`) with `Hero`, `StatsStrip` (single count-up on view), `AboutTeaser`, `FeaturedPlayers` carousel (keyboard + swipe + reusable `PlayerCard`), `LeadershipStrip`, `HallOfFamePreview`, `NewsPreview`, `MediaPreview`, and `RecruitBanner`.
   - Added placeholder pages for all remaining sitemap routes (`PlaceholderPage`), `loading.tsx`, `error.tsx`, `not-found.tsx`, `sitemap.ts`, and `robots.ts`.
 
+- **Phase 5 (Gamers Portfolio & Individual Profiles):**
+  - Added explicit-column demo-backed member queries with username search, role, playstyle, status, featured-only, sorting, pagination, slug lookup, featured members, and adjacent members. Hidden eFootball IDs are filtered unless the member permits display; `full_name` is not selected.
+  - Built the URL-synced `/players` roster with debounced search, filters, count, 12-per-page navigation, responsive cards, skeleton, and clearable empty state. Reused the existing `PlayerCard`.
+  - Built `/players/[slug]` profiles with per-player metadata/Open Graph, stats, bio, achievements/trophies, safe social links, formation pitch, and previous/next navigation. Unknown slugs return HTTP 404 through the Next.js 16 Proxy check.
+  - Verified filter sharing/reload/back-forward, empty-state clearing, invalid-slug HTTP 404, keyboard traversal, and `360px` overflow behavior in the production browser. Replaced an SVG `<title>` with an explicit accessible label to resolve profile hydration errors.
+  - `npm run typecheck`, `npm run lint`, and `npm run build` pass.
+
 ## In progress
 
 - **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
@@ -55,8 +62,8 @@
   - `lib/demo/media.ts` (6 media items)
   - `lib/demo/news.ts` (4 announcements)
   - `lib/demo/site.ts` (`STRIKE FIRST. STRIKE CLEAN.` placeholder slogan, intro/about copy, social links, clan stats)
-- **Placeholder routes (`PlaceholderPage` — replace in Phases 5–12):**
-  - `/about`, `/players`, `/players/[slug]`, `/leadership`, `/leadership/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
+- **Placeholder routes (`PlaceholderPage` — replace in Phases 6–12):**
+  - `/about`, `/leadership`, `/leadership/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
 <!-- /DEMO DATA -->
 
 ---
@@ -107,13 +114,13 @@
 - [ ] **Checkpoint:** Test all homepage/footer links on mobile and confirm stats animate once
 
 ### Phase 5 — Gamers portfolio and individual profiles
-- [ ] Implement `lib/queries/members.ts` (`getMembers`, `getMemberBySlug`, `getFeaturedMembers`, `getAdjacentMembers`) with explicit column lists
-- [ ] Build `/players` with sticky URL-synced filters (search, role, playstyle, status, sort), `1/2/3/4` grid, pagination/load more (12/page), skeleton, empty state
-- [ ] Build/extend single `PlayerCard` (`4:5` avatar + monogram fallback, badges, hover/focus formation reveal)
-- [ ] Build `/players/[slug]` (hero, stat tiles, bio, achievements, trophies, social links, prev/next, metadata/OG, 404 handling)
-- [ ] Build SVG `FormationPitch` component
-- [ ] Connect homepage Featured Players carousel to `getFeaturedMembers()`
-- [ ] **Checkpoint:** Verify URL filter sharing, invalid slug 404, keyboard navigation, and `360px` layout
+- [x] Implement `lib/queries/members.ts` (`getMembers`, `getMemberBySlug`, `getFeaturedMembers`, `getAdjacentMembers`) with explicit column lists
+- [x] Build `/players` with sticky URL-synced filters (search, role, playstyle, status, sort), `1/2/3/4` grid, pagination/load more (12/page), skeleton, empty state
+- [x] Build/extend single `PlayerCard` (`4:5` avatar + monogram fallback, badges, hover/focus formation reveal)
+- [x] Build `/players/[slug]` (hero, stat tiles, bio, achievements, trophies, social links, prev/next, metadata/OG, 404 handling)
+- [x] Build SVG `FormationPitch` component
+- [x] Connect homepage Featured Players carousel to `getFeaturedMembers()`
+- [x] **Checkpoint:** Verify URL filter sharing, invalid slug 404, keyboard navigation, and `360px` layout
 
 ### Phase 6 — Leadership portfolio
 - [ ] Implement `lib/queries/leaders.ts` (`getLeaders`, `getLeaderBySlug`)
