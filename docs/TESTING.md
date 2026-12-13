@@ -73,26 +73,37 @@
 ---
 
 ## Phase 6 — Leadership (`/leadership`, `/leadership/[slug]`)
-- [ ] Top-ranked leader (`sort_order`) appears as spotlight card; remaining leaders in grid
-- [ ] SVG hierarchy diagram builds dynamically from leader data
-- [ ] Leader detail page links to player profile when `member_id` is set; prev/next works
-- [ ] Missing optional fields hide cleanly with no blank gaps
-- [ ] Invalid `/leadership/[slug]` returns `404`
+- [x] Top-ranked leader (`sort_order`) appears as spotlight card; remaining leaders in grid
+- [x] SVG hierarchy diagram builds dynamically from leader data
+- [x] Leader detail page links to player profile when `member_id` is set; prev/next works
+- [x] Missing optional fields hide cleanly with no blank gaps
+- [x] Invalid `/leadership/[slug]` returns HTTP `404`
+- [x] Tested at `360px` with no horizontal overflow and keyboard-only navigation
+- [x] Homepage LeadershipStrip shows ordered leaders from `getLeaders()`
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-13
+- Temporarily set a demo leader's optional `experience` to `null`; the section disappeared with other profile content intact. Restored the original demo value and confirmed it appears in the final production build.
 
 ---
 
 ## Phase 7 — Hall of Fame & About (`/hall-of-fame`, `/hall-of-fame/[slug]`, `/about`)
-- [ ] Category and year filters work; empty filter state displays properly
-- [ ] Every trophy/achievement/tournament card opens a valid `/hall-of-fame/[slug]` detail page
-- [ ] Linked champion avatars route to `/players/[slug]`
-- [ ] Shared `Timeline` component reads cleanly on `360px` mobile and desktop
-- [ ] `/about` sections render placeholder copy cleanly with no missing-section glitches
+- [x] Category and year filters work; empty combined-filter state displays properly
+- [x] Filtered URL can be opened in a new tab and restores the same results
+- [x] All six achievement cards open valid `/hall-of-fame/[slug]` detail pages; tournament detail routing also works
+- [x] Linked champion/member avatars route to `/players/[slug]`
+- [x] Achievement and About metadata/Open Graph fields render correctly
+- [x] Invalid `/hall-of-fame/[slug]` returns HTTP `404`
+- [x] Shared `Timeline` component reads cleanly at `360px`; history entries alternate on desktop with no horizontal overflow
+- [x] `/about` renders all placeholder sections, the leadership hierarchy, and a visible placeholder badge
+- [x] Featured Rivalries stays hidden because no rivalry-tagged tournament or announcement data exists
+- [x] Keyboard-only navigation begins at the skip link and reaches page controls
+- [x] `npm run typecheck`, `npm run lint`, and `npm run build` pass
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-13
+- Browser QA: category `individual` + year `2026` returns one result; category `award` + year `2026` returns the empty state. Reopening the filtered URL in a new tab restores selections/results. All six achievement detail paths returned HTTP `200`; an unknown slug returned `404`. The About timeline was checked at 360px and 1280px; no overflow, with left/right desktop alternation.
+- Build was run in an isolated workspace copy because a development server was already running in the repository.
 
 ---
 

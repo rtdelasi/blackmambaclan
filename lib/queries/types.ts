@@ -89,6 +89,15 @@ export interface AchievementRecord {
   isDemo: boolean;
 }
 
+export type AchievementMemberRecord = Pick<
+  MemberRecord,
+  "id" | "slug" | "username" | "avatarUrl"
+>;
+
+export interface AchievementWithMembers extends AchievementRecord {
+  members: AchievementMemberRecord[];
+}
+
 export interface MediaRecord {
   id: string;
   kind: MediaKind;

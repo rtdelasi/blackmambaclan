@@ -81,9 +81,7 @@ export async function getMembers(
     items = items.filter((m) => m.playstyle === playstyle);
   }
   if (query) {
-    items = items.filter((m) =>
-      m.username.toLocaleLowerCase().includes(query),
-    );
+    items = items.filter((m) => m.username.toLocaleLowerCase().includes(query));
   }
 
   items = [...items].sort((a, b) => {
@@ -105,9 +103,7 @@ export async function getMembers(
   const safePage = Math.min(Math.max(1, Math.floor(page)), pageCount);
   const start = (safePage - 1) * safePageSize;
   return {
-    items: items
-      .slice(start, start + safePageSize)
-      .map(sanitizePublicMember),
+    items: items.slice(start, start + safePageSize).map(sanitizePublicMember),
     total,
   };
 }
@@ -122,6 +118,11 @@ export async function getMemberBySlug(
   slug: string,
 ): Promise<MemberRecord | null> {
   const found = DEMO_MEMBERS.find((m) => m.slug === slug);
+  return found ? sanitizePublicMember(found) : null;
+}
+
+export async function getMemberById(id: string): Promise<MemberRecord | null> {
+  const found = DEMO_MEMBERS.find((member) => member.id === id);
   return found ? sanitizePublicMember(found) : null;
 }
 

@@ -39,6 +39,21 @@
   - Verified filter sharing/reload/back-forward, empty-state clearing, invalid-slug HTTP 404, keyboard traversal, and `360px` overflow behavior in the production browser. Replaced an SVG `<title>` with an explicit accessible label to resolve profile hydration errors.
   - `npm run typecheck`, `npm run lint`, and `npm run build` pass.
 
+- **Phase 6 (Leadership Portfolio):**
+  - Extended the ordered active-leader query with static slugs and previous/next navigation; added linked-member lookup to associate leaders with player achievements.
+  - Replaced the leadership placeholders with a ranked spotlight, responsive team grid, and SVG hierarchy generated from leader records. Shared the leader card with the homepage strip, which already loads data through `getLeaders()`.
+  - Built leader profiles with metadata/Open Graph, monogram fallback, biography, responsibilities, gaming experience, linked achievements, optional player-profile link, statement, and adjacent navigation. Unknown leader slugs return HTTP 404.
+  - Temporarily set ShadowNkosi's optional `experience` to `null`; confirmed its section disappeared while the remaining profile content stayed intact, then restored the original demo value. Verified production 360px overflow, keyboard traversal, home strip ordering, and unknown-slug 404.
+  - `npm run typecheck`, `npm run lint`, and `npm run build` pass.
+
+- **Phase 7 (Achievements, Hall of Fame & About):**
+  - Extended achievement queries with linked public member projections, category/year/featured filters, tournament slug helpers, and a chronological milestone timeline.
+  - Replaced Hall of Fame placeholders with a trophy counter, Champion Spotlight, URL-query Trophy Cabinet filters, milestones timeline, and linked champions. Added achievement and tournament detail views with related honors/media, member profiles, per-entry metadata/Open Graph, static params, and unknown-slug HTTP 404 handling.
+  - Built the About page from clearly marked, JSON-shaped placeholder content in `lib/demo/about.ts`; reused the shared responsive `Timeline` and data-driven `LeadershipHierarchy`. Timeline reveals use the existing reduced-motion-aware `Reveal`.
+  - No tournament or announcement rivalry tags exist in the current schema/demo records, so Featured Rivalries is intentionally omitted rather than rendered empty.
+  - Verified category/year filtering, an empty combined result, URL restoration in a new tab, all six achievement detail routes, a tournament detail route, linked member profiles, Open Graph metadata, invalid-slug HTTP 404, keyboard traversal, and 360px layout. The history timeline alternates at desktop width and has no mobile overflow.
+  - `npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build ran in an isolated copy to avoid disturbing the already-running development server.
+
 ## In progress
 
 - **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
@@ -61,9 +76,10 @@
   - `lib/demo/achievements.ts` (4 tournaments, 6 achievements)
   - `lib/demo/media.ts` (6 media items)
   - `lib/demo/news.ts` (4 announcements)
+  - `lib/demo/about.ts` (clearly marked placeholder About-page content)
   - `lib/demo/site.ts` (`STRIKE FIRST. STRIKE CLEAN.` placeholder slogan, intro/about copy, social links, clan stats)
-- **Placeholder routes (`PlaceholderPage` — replace in Phases 6–12):**
-  - `/about`, `/leadership`, `/leadership/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
+- **Placeholder routes (`PlaceholderPage` — replace in Phases 7–12):**
+  - `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
 <!-- /DEMO DATA -->
 
 ---
@@ -123,19 +139,19 @@
 - [x] **Checkpoint:** Verify URL filter sharing, invalid slug 404, keyboard navigation, and `360px` layout
 
 ### Phase 6 — Leadership portfolio
-- [ ] Implement `lib/queries/leaders.ts` (`getLeaders`, `getLeaderBySlug`)
-- [ ] Build `/leadership` with top-leader spotlight, leader grid, and SVG hierarchy diagram from live data
-- [ ] Build `/leadership/[slug]` (bio, responsibilities, experience, achievements, pull-quote statement, linked player profile, prev/next, 404/OG)
-- [ ] Connect homepage `LeadershipStrip` to `getLeaders()`
-- [ ] **Checkpoint:** Verify graceful degradation when optional fields are omitted
+- [x] Implement `lib/queries/leaders.ts` (`getLeaders`, `getLeaderBySlug`)
+- [x] Build `/leadership` with top-leader spotlight, leader grid, and SVG hierarchy diagram from live data
+- [x] Build `/leadership/[slug]` (bio, responsibilities, experience, achievements, pull-quote statement, linked player profile, prev/next, 404/OG)
+- [x] Connect homepage `LeadershipStrip` to `getLeaders()`
+- [x] **Checkpoint:** Verify graceful degradation when optional fields are omitted
 
 ### Phase 7 — Achievements and Hall of Fame
-- [ ] Implement `lib/queries/achievements.ts` (achievements, tournaments, linked members, timeline)
-- [ ] Build `/hall-of-fame` (trophy counter, Champion Spotlight, filterable Trophy Cabinet, shared `Timeline`, Featured Rivalries, Champions list)
-- [ ] Build `/hall-of-fame/[slug]` detail view with linked members and related media
-- [ ] Build `/about` using `lib/demo/about.ts` and shared hierarchy/timeline components
-- [ ] Add metadata, Open Graph, and empty states
-- [ ] **Checkpoint:** Verify every trophy opens a working detail page and timeline reads cleanly at `360px`
+- [x] Implement `lib/queries/achievements.ts` (achievements, tournaments, linked members, timeline)
+- [x] Build `/hall-of-fame` (trophy counter, Champion Spotlight, filterable Trophy Cabinet, shared `Timeline`, optional Featured Rivalries, Champions list)
+- [x] Build `/hall-of-fame/[slug]` detail view with linked members and related media
+- [x] Build `/about` using `lib/demo/about.ts` and shared hierarchy/timeline components
+- [x] Add metadata, Open Graph, and empty states
+- [x] **Checkpoint:** Verify every trophy opens a working detail page and timeline reads cleanly at `360px`
 
 ### Phase 8 — Recruitment system
 - [ ] Create shared Zod schema in `lib/validation/application.ts` matching `applications` table constraints
