@@ -54,6 +54,14 @@
   - Verified category/year filtering, an empty combined result, URL restoration in a new tab, all six achievement detail routes, a tournament detail route, linked member profiles, Open Graph metadata, invalid-slug HTTP 404, keyboard traversal, and 360px layout. The history timeline alternates at desktop width and has no mobile overflow.
   - `npm run typecheck`, `npm run lint`, and `npm run build` pass. The production build ran in an isolated copy to avoid disturbing the already-running development server.
 
+- **Phase 8 (Recruitment System):**
+  - Added a shared Zod application schema aligned with the existing `applications` constraints, inferred form types, and boundary/enum/consent tests. Recruitment requirements and expectations live in clearly marked placeholder demo content.
+  - Built the three-step `/recruit` form with per-step validation, review/edit, inline errors, accessible labels and counters, and a server action that revalidates, sanitizes control characters, hashes the request IP with `IP_HASH_SALT`, rejects honeypot submissions without storing them, and limits each hash to three submissions per hour.
+  - Added service-role Supabase storage when configured, plus a serialized `.data/applications.json` fallback for local development only (disabled in production). Added the cookie-guarded `/recruit/thanks` route and documented the required salt in `.env.example`.
+  - Browser-tested valid fallback submissions and persistence, honeypot non-persistence, thanks-page refresh and direct-visit redirect, and acceptance of three submissions followed by a friendly fourth-attempt rejection. A Supabase-configured submission returned the generic storage failure in this environment, so the Supabase storage path still needs verification with a working project configuration.
+  - The applications table has no consent column: the form requires consent before submission, but that value is not independently persisted pending a schema decision in Phase 10.
+  - Verified the form at 360px with no horizontal overflow and tested keyboard navigation through form steps/review. Full keyboard-only completion remains to be verified. Focused schema tests passed (16 tests); final `npm run typecheck`, `npm run lint`, and `npm test` pass. `npm run build` passed in the isolated verification workspace; it was not rerun in the repository because its existing development server was left undisturbed.
+
 ## In progress
 
 - **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
@@ -154,12 +162,13 @@
 - [x] **Checkpoint:** Verify every trophy opens a working detail page and timeline reads cleanly at `360px`
 
 ### Phase 8 — Recruitment system
-- [ ] Create shared Zod schema in `lib/validation/application.ts` matching `applications` table constraints
-- [ ] Build `/recruit` with requirements/expectations (`lib/demo/recruitment.ts`), eligibility checklist, and 3-step form (React Hook Form + `zodResolver` + review screen)
-- [ ] Build `submitApplication` Server Action (Zod re-validation, honeypot, `ip_hash` rate limit 3/hr, control-char stripping, dev-only `.data/` fallback disabled in production)
-- [ ] Build `/recruit/thanks` with direct-visit redirect guard
-- [ ] Verify accessibility (`aria-describedby`, autocomplete, `inputmode`, touch targets)
-- [ ] **Checkpoint:** Test valid submission, validation errors, honeypot, and 4th-attempt rate limit
+- [x] Create shared Zod schema in `lib/validation/application.ts` matching `applications` table constraints
+- [x] Build `/recruit` with requirements/expectations (`lib/demo/recruitment.ts`), eligibility checklist, and 3-step form (React Hook Form + `zodResolver` + review screen)
+- [x] Build `submitApplication` Server Action (Zod re-validation, honeypot, `ip_hash` rate limit 3/hr, control-char stripping, dev-only `.data/` fallback disabled in production)
+- [x] Build `/recruit/thanks` with direct-visit redirect guard
+- [x] Verify accessibility labels/errors, autocomplete, numeric input mode, and mobile layout
+- [x] **Checkpoint:** Test valid submission, validation errors, honeypot, and 4th-attempt rate limit
+- [ ] Complete the full application using keyboard only
 
 ### Phase 9 — Media and highlights
 - [ ] Implement `lib/queries/media.ts` (`getMedia`, `getFeaturedMedia`) and `lib/validation/media.ts` (allowed YouTube/TikTok hosts)

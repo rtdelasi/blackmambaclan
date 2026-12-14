@@ -36,7 +36,7 @@
 | Phase | Decision Needed | Constraint / Policy |
 |---|---|---|
 | **Phase 3** | Final surface tint (`#0B0B0C` pure neutral vs. `#0B0C0E` subtle cool-slate) | Must verify WCAG 2.2 AA (`4.5:1+` text contrast) against `--bg` (`#050506`) in `DESIGN_BRIEF.md`. |
-| **Phase 8** | Rate-limit query mechanism (`lib/supabase/admin.ts` vs. `SECURITY DEFINER` RPC) | Must never allow `anon` `SELECT` on `applications`; `.data/` dev fallback disabled in production. |
+| **Phase 8** | **Resolved:** use the server-only service-role client in `lib/supabase/admin.ts` for the rate-limit count and insert; keep `anon` without `SELECT` on `applications`. Local `.data/` storage is used only when Supabase is unconfigured and is disabled in production. | Set a unique `IP_HASH_SALT` of at least 32 characters before enabling submissions. The existing applications schema has no consent column, so consent is currently required but not separately persisted; add a column in Phase 10 if that audit record is required. Verify Supabase storage with a working project configuration before release. |
 | **Phase 11a** | Avatar 4:5 cropper implementation (native HTML5 Canvas vs. tiny dependency) | Must justify in this table before installing any new dependency. |
 | **Phase 11f** | Markdown rendering + sanitization (safe lightweight parser vs. `marked` + `isomorphic-dompurify`) | Must prevent XSS; never render unsanitized HTML. |
 | **Phase 13** | `002_rls.sql` editor `DELETE` restriction (`is_staff()` → `is_admin()`) & login rate-limit store | Keep Phase 2 SQL verbatim first, then apply hardened migration in Phase 13 (or earlier if approved). |

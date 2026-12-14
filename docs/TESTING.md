@@ -108,16 +108,22 @@
 ---
 
 ## Phase 8 — Recruitment System (`/recruit`, `/recruit/thanks`)
-- [ ] All 3 form steps validate per step and preserve field values on Back/Next
-- [ ] Invalid fields show inline `aria-describedby` errors and focus moves to first invalid field
-- [ ] Valid submission persists record (dev `.data/` before Phase 10, Supabase `applications` after Phase 10) and redirects to `/recruit/thanks`
-- [ ] Direct visit or refresh handling on `/recruit/thanks` behaves as specified
-- [ ] Honeypot submission returns success-looking state without storing data
-- [ ] 4th submission within 1 hour from same IP is rejected by rate limit with friendly error
-- [ ] Completed end-to-end using keyboard only and at `360px` width
+- [x] All 3 form steps validate per step and preserve field values on Back/Next
+- [x] Invalid fields show inline `aria-describedby` errors and focus moves to first invalid field
+- [x] Valid submission persists a record to the dev `.data/` fallback and redirects to `/recruit/thanks`
+- [x] Direct visit redirects from `/recruit/thanks`; refresh after submission remains on the confirmation page
+- [x] Honeypot submission returns success-looking state without storing data
+- [x] 4th submission within 1 hour from same IP is rejected by rate limit with friendly error
+- [x] Tested at `360px` with no horizontal overflow; keyboard navigation through steps and review verified
+- [ ] Complete the full application end-to-end using keyboard only
+- [ ] Supabase-backed persistence verified (configured-path test returned a generic storage failure in this environment)
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-14
+- Schema unit tests: 16 passed. Valid dev-fallback submissions produced three records; the honeypot produced no record; the fourth submission was rejected with the friendly rate-limit message. `/recruit/thanks` survived refresh and a direct visit redirected to `/recruit`.
+- Supabase persistence was not confirmed; the local fallback was tested with Supabase credentials removed from an isolated verification workspace. `IP_HASH_SALT` must be a unique secret of at least 32 characters for submissions.
+- Keyboard navigation reached the review screen, but the complete form was not submitted using keyboard alone.
+- `npm run typecheck`, `npm run lint`, and `npm test` passed after the final changes (16 tests). `npm run build` passed in the isolated workspace; it was not rerun in the repository to avoid disturbing the existing development server.
 
 ---
 
