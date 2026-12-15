@@ -1,5 +1,8 @@
+import type { RecruitmentContent } from "@/lib/queries/types";
+
 export const recruitmentContent = {
   isPlaceholder: true,
+  isDemo: true,
   requirements: [
     "Be respectful to teammates, opponents, and staff.",
     "Keep an active eFootball account and share accurate application details.",
@@ -15,4 +18,4 @@ export const recruitmentContent = {
     "I can make time for scheduled activities.",
     "I am ready to share my competitive profile for evaluation.",
   ],
-} as const;
+} as const satisfies RecruitmentContent;

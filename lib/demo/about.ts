@@ -1,13 +1,8 @@
-export interface AboutTimelineRecord {
-  date: string;
-  title: string;
-  description: string;
-}
-
-export interface AboutValueRecord {
-  title: string;
-  description: string;
-}
+import type {
+  AboutContent,
+  AboutTimelineRecord,
+  AboutValueRecord,
+} from "@/lib/queries/types";
 
 export const DEMO_ABOUT_CONTENT = {
   status: "placeholder",
@@ -118,4 +113,4 @@ export const DEMO_ABOUT_CONTENT = {
       "A player-first approach to development, feedback, and recognition.",
     ],
   },
-} as const;
+} as const satisfies AboutContent;

@@ -3,7 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { RecruitmentForm } from "@/components/site/RecruitmentForm";
 import { Badge, Container, Section } from "@/components/ui";
-import { recruitmentContent } from "@/lib/demo/recruitment";
+import { getRecruitmentContent } from "@/lib/queries/settings";
 
 export const metadata: Metadata = {
   title: "Join the Clan",
@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RecruitPage() {
+export default async function RecruitPage() {
+  const recruitmentContent = await getRecruitmentContent();
+
   return (
     <>
       <PageHeader
@@ -31,12 +33,12 @@ export default function RecruitPage() {
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2 className="type-h2 text-white">Before you apply</h2>
             {recruitmentContent.isPlaceholder && (
-              <Badge variant="outline">Placeholder requirements</Badge>
+              <Badge variant="outline">Placeholder copy</Badge>
             )}
           </div>
           <p className="mb-6 max-w-3xl text-sm text-muted">
-            These requirements and expectations are temporary copy and will be
-            editable from the admin site settings in Phase 10.
+            Review the requirements and expectations before submitting your
+            application.
           </p>
 
           <div className="grid gap-5 md:grid-cols-2">

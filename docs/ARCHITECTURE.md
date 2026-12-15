@@ -76,7 +76,7 @@ Src-less Next.js App Router layout at the repository root:
     client.ts                # Browser Supabase client (anon key)
     server.ts                # Server Component / Server Action client (@supabase/ssr)
     admin.ts                 # Service-role client ("server-only" guarded)
-    middleware.ts            # Session refresh & /admin route guard helper
+    middleware.ts            # Supabase session helper used by the Next.js 16 proxy.ts entrypoint
     types.ts                 # Generated/typed Database schema (Phase 10)
   auth.ts                    # requireStaff(), requireAdmin(), requireSuper()
   validation/                # Shared Zod schemas (application, member, media, etc.)
@@ -102,10 +102,15 @@ Public pages and the Admin CMS operate against **one shared PostgreSQL database 
 Browser
   │
   ├── Public RSC Pages (/players, /leadership, /hall-of-fame, /media, /news, /leaderboard)
-  │     └── lib/queries/* (Phase 4–9: lib/demo/*; Phase 10+: Supabase server client, anon key)
+  │     └── lib/queries/* (USE_DEMO_DATA=true: lib/demo/*; otherwise Supabase server client, anon key)
   │           ├── RLS enforces read of published/active rows only
   │           ├── Views: clan_stats (merged with site_settings overrides) & member_leaderboard
-  │           └── Explicit column lists hide full_name & private efootball_id (when show_game_id = false)
+  │           └── Explicit column lists omit full_name; the member mapper only returns efootball_id when show_game_id = true
+  │
+  ├── Public Copy & Site Metrics
+  │     └── lib/queries/settings.ts -> site_settings + clan_stats view
+  │           ├── Typed JSON getters for site, about, recruitment, social links, and stat overrides
+  │           └── Safe defaults for missing settings; demo copy is selected only by USE_DEMO_DATA=true
   │
   ├── Recruitment Submission (/recruit)
   │     └── Server Action: submitApplication()
@@ -114,7 +119,7 @@ Browser
   │           ├── Phase 8 dev fallback: .data/ JSON (disabled when NODE_ENV === 'production')
   │           └── Phase 10+: Insert into `applications` (status='new', RLS public insert)
   │
-  └── Admin CMS (/admin/** — protected by middleware.ts + lib/auth.ts)
+  └── Admin CMS (/admin/** — protected by proxy.ts + lib/auth.ts)
         └── Server Actions
               ├── requireStaff() / requireAdmin() / requireSuper()
               ├── Zod validation
@@ -128,11 +133,22 @@ Browser
 
 ### Key Shared-Database Safeguards
 
-1. **Single Typed Query Layer (`lib/queries/*`):** Built with identical async signatures in Phases 4–9 (backed by `lib/demo/*`) and Phase 10 (swapped to Supabase, with `USE_DEMO_DATA=true` fallback for local UI work).
-2. **Column-Level Privacy:** `members_public_read` allows `SELECT` on active member rows, so all public queries must use explicit column lists—never `select('*')`—to withhold `full_name` and `efootball_id` (unless `show_game_id = true`).
-3. **Computed Stats & Overrides:** `clan_stats` and `member_leaderboard` views compute live totals from `members`, `achievements`, `tournaments`, and `matches` (no duplicate stats table). Optional manual overrides stored in `site_settings` are merged in `lib/queries/stats.ts`.
-4. **Demo Isolation:** Seeded records carry `is_demo = true` so Super Admins can preview counts and run a one-click atomic purge (rows + linked storage files) before launch.
-5. **Revalidation Strategy (to be finalized in Phase 10):** Every admin Server Action calls `revalidatePath` on affected public routes (e.g., `/`, `/players`, `/players/[slug]`, `/leadership`, `/hall-of-fame`, `/media`, `/news`, `/leaderboard`) immediately after writing to Postgres and `audit_log`.
+1. **Single Typed Query Layer (`lib/queries/*`):** Public query signatures stay stable while `USE_DEMO_DATA=true` selects the local fixtures; otherwise queries use the typed anon server client and explicit database projections. Demo mode is rejected in production and defaults to off.
+2. **Column-Level Privacy:** `members_public_read` allows `SELECT` on active member rows. Public queries never select `full_name`; the row mapper gates `efootball_id` on `show_game_id` and returns `null` otherwise.
+3. **Computed Stats & Overrides:** `clan_stats` and `member_leaderboard` views compute live totals from `members`, `achievements`, `tournaments`, and `matches`. Typed `site_settings` JSON overrides are merged over view statistics in `lib/queries/settings.ts`.
+4. **Demo Isolation:** `supabase/seed/demo_seed.sql` and `npm run seed:demo` seed fictional public records as `is_demo = true`. Settings JSON carries an `isDemo` marker because `site_settings` has no such database column. Seed writes are upserts, safe to repeat.
+5. **Cache Tags and Mutation Revalidation:** Cached query modules share these exact tags: `members`, `leaders`, `achievements`, `tournaments`, `media`, `announcements`, `site-settings`, and `clan-stats` (`lib/queries/cacheTags.ts`). Phase 11 mutations must call `revalidateTag(tag, "max")` for the entity and related entities, then `revalidatePath` for affected routes so visible pages refresh immediately:
+
+   | Changed data | Cache tags | Public paths to revalidate |
+   |---|---|---|
+   | Members | `members`, plus `achievements` when member links change | `/`, `/players`, `/players/[slug]`, `/leadership/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media`, `/leaderboard` |
+   | Leaders | `leaders` | `/`, `/leadership`, `/leadership/[slug]`, `/about` |
+   | Achievements / tournaments | `achievements`, `tournaments`, and `members` when linked members change | `/`, `/players/[slug]`, `/hall-of-fame`, `/hall-of-fame/[slug]`, `/media` |
+   | Media | `media` (and related `members` / `tournaments` when those links change) | `/`, `/media` |
+   | Announcements | `announcements` | `/`, `/news`, `/news/[slug]` |
+   | Site settings / stats | `site-settings`, and `clan-stats` for stat changes | `/`, `/about`, `/recruit` |
+
+   Query functions own tag assignment; Server Actions should use the exported values from `lib/queries/cacheTags.ts` rather than hard-coding tag strings. A mutation that changes relationships should invalidate both sides.
 
 ---
 
@@ -140,7 +156,7 @@ Browser
 
 ```text
 1. Unauthenticated request to /admin/**
-   └── middleware.ts refreshes Supabase session via @supabase/ssr
+   └── proxy.ts refreshes Supabase session through lib/supabase/middleware.ts
        └── No valid session -> redirect to /login
 
 2. Admin login at /login (unlisted in public navigation)

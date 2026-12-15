@@ -150,3 +150,50 @@ export interface SiteSettings {
   socialLinks: SocialLinks;
   isDemo: boolean;
 }
+
+export interface AboutTimelineRecord {
+  date: string;
+  title: string;
+  description: string;
+}
+
+export interface AboutValueRecord {
+  title: string;
+  description: string;
+}
+
+export interface AboutContent {
+  status: string;
+  isDemo: boolean;
+  page: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  placeholderLabel: string;
+  sections: {
+    history: { index: string; eyebrow: string; title: string };
+    direction: { index: string; eyebrow: string; title: string };
+    values: { index: string; eyebrow: string; title: string };
+    organization: { index: string; eyebrow: string; title: string };
+    differentiators: { index: string; eyebrow: string; title: string };
+  };
+  history: AboutTimelineRecord[];
+  origin: { title: string; body: string };
+  purpose: { title: string; body: string };
+  mission: { title: string; body: string };
+  vision: { title: string; body: string };
+  values: { title: string; items: AboutValueRecord[] };
+  competitivePhilosophy: { title: string; body: string };
+  culture: { title: string; body: string };
+  structure: { title: string; description: string };
+  differentiators: { title: string; items: string[] };
+}
+
+export interface RecruitmentContent {
+  isPlaceholder: boolean;
+  isDemo: boolean;
+  requirements: string[];
+  expectations: string[];
+  eligibilityChecklist: string[];
+}

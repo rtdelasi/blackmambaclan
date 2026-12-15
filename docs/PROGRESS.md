@@ -70,6 +70,15 @@
   - At 360px, `scrollWidth` matched `clientWidth` and the gallery used one column. Under throttled 3G network conditions, measured CLS was 0 while two lazy thumbnails remained unloaded; their reserved frames retained their dimensions. The current six demo records fit within the 12-item first page, so the Load more control was not exposed in the browser; pagination is covered by query tests.
   - `npm run typecheck`, `npm run lint`, and `npm test` pass. The production Turbopack build passed in an isolated workspace; source is unchanged since that build.
 
+- **Phase 10 (Database Integration & Authentication — implementation in progress):**
+  - Added hand-written `Database` types for the migration schema and typed browser, session, and service-role clients. Public query modules now dispatch centrally between explicit-column Supabase reads and demo fixtures (`USE_DEMO_DATA=true`, default false, rejected in production).
+  - Added camelCase row mappers, public-member privacy gating, cache tags, typed site/about/recruitment settings getters, JSON safe defaults, and the settings-backed `/about` and `/recruit` pages.
+  - Added idempotent demo seed SQL and `npm run seed:demo`, which maps the existing demo fixtures through the service-role client. `npm run seed:demo -- --dry-run` loads all fixture sources successfully (12 members, 5 leaders, 4 tournaments, 6 achievements, 6 media items, 4 announcements).
+  - Added `/login`, generic email/password errors, optional environment-gated Google OAuth callback, session refresh and `/admin` redirect in `proxy.ts`, role helpers, missing-profile sign-out, and an authenticated admin placeholder with sign-out.
+  - Fixed the Next.js 16 blocking-prerender warning on `/login` by passing the `searchParams` promise into a child under `Suspense` and adding a tokenized skeleton fallback.
+  - Fixed `/admin` prerendering of Supabase's request-time auth clock by awaiting `io()` before staff verification inside a Suspense boundary; its fallback exposes no staff data.
+  - `npm run typecheck`, `npm run lint`, and `npm test` pass (27 tests). `next build` compiled successfully but could not complete against an empty local mock because Next.js Cache Components requires non-empty `generateStaticParams`; the live seed/auth checks remain unverified. No database writes were made from this session.
+
 - **Phase 12 (Animation enhancement slice):**
   - Added a low-opacity, token-colored snake canvas behind the homepage hero and `/about` only. It follows a sine-driven body path, tapers to a small head, and gently follows pointer/touch movement.
   - The canvas uses DPR capped at 2, a 24fps render cap, reduced-motion static rendering, visibility and intersection pause/resume, debounced resize, and effect cleanup. No dependencies or design-token changes.
@@ -80,6 +89,7 @@
 ## In progress
 
 - **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
+- **Phase 10 Checkpoint:** Apply the demo seed to the configured Supabase project, verify public query shapes and rendering with `USE_DEMO_DATA=false`, test the local demo switch, then verify staff login/rejection/logout against the project.
 
 ## Known issues
 
@@ -193,14 +203,13 @@
 - [x] Update homepage media highlights
 - [x] **Checkpoint:** Verify lightbox keyboard/swipe and Network tab confirms zero preloaded video iframes
 
-### Phase 10 — Database integration and authentication
-- [ ] Generate or write `lib/supabase/types.ts` from SQL migrations
-- [ ] Reimplement `lib/queries/*` against Supabase with identical signatures, explicit columns, camelCase mappers, and `USE_DEMO_DATA` flag
-- [ ] Create idempotent `supabase/seed/demo_seed.sql` (`is_demo = true`) and `npm run seed:demo`
-- [ ] Move slogan, about copy, recruitment requirements, social links, and stats overrides into `site_settings` (`lib/queries/settings.ts`)
-- [ ] Build `/login` (email/password + optional Google PKCE), `signIn`/`signOut` actions, `middleware.ts` `/admin/**` guard, `lib/auth.ts` (`requireStaff`, `requireAdmin`, `requireSuper`), and non-staff auto sign-out
-- [ ] Build placeholder `/admin` dashboard showing admin name, role, and sign-out
-- [ ] Document `revalidatePath`/`revalidateTag` strategy in `docs/ARCHITECTURE.md`
+- [x] Generate or write `lib/supabase/types.ts` from SQL migrations
+- [x] Reimplement `lib/queries/*` against Supabase with identical signatures, explicit columns, camelCase mappers, and `USE_DEMO_DATA` flag
+- [x] Create idempotent `supabase/seed/demo_seed.sql` (`is_demo = true`) and `npm run seed:demo`
+- [x] Move slogan, about copy, recruitment requirements, social links, and stats overrides into `site_settings` (`lib/queries/settings.ts`)
+- [x] Build `/login` (email/password + optional Google PKCE), `signIn`/`signOut` actions, `proxy.ts` `/admin/**` guard, `lib/auth.ts` (`requireStaff`, `requireAdmin`, `requireSuper`), and non-staff auto sign-out
+- [x] Build placeholder `/admin` dashboard showing admin name, role, and sign-out
+- [x] Document `revalidatePath`/`revalidateTag` strategy in `docs/ARCHITECTURE.md`
 - [ ] **Checkpoint:** Verify live DB rendering, `USE_DEMO_DATA` toggle, `/admin` protection, and auth rejection for non-staff users
 
 ### Phase 11 — Admin dashboard and content management

@@ -147,13 +147,21 @@
 ## Phase 10 — Database Integration & Authentication
 - [ ] All public pages render seeded Supabase data (`is_demo = true`) with `USE_DEMO_DATA=false`
 - [ ] `USE_DEMO_DATA=true` cleanly toggles local demo mode
+- [ ] `npm run seed:demo -- --dry-run` loads all demo datasets; `npm run seed:demo` upserts them via the service-role client and is safe to repeat
+- [ ] Public queries use explicit projections and return the same camelCase fields as the demo-backed signatures; `full_name` is never returned and hidden eFootball IDs are null
+- [ ] Missing site/about/recruitment settings use typed safe defaults; seeded settings are served through the query layer
 - [ ] Unauthenticated visit to `/admin` redirects to `/login`
+- [ ] Authenticated `/admin` renders without a blocking-prerender `Date.now()` error and streams a non-sensitive fallback
+- [ ] `/login?error=unauthorized` and `/login?error=credentials` show the correct messages after the Suspense fallback streams in
 - [ ] Wrong password returns generic error without disclosing account existence
 - [ ] Authenticated user without an `admin_profiles` row is signed out and shown "not authorized"
 - [ ] Sign out clears HTTP-only session cookie and revokes `/admin` access
+- [ ] Optional Google sign-in is hidden unless `NEXT_PUBLIC_SUPABASE_GOOGLE_ENABLED=true`; configured callback rejects non-staff accounts
 
 **Notes / Sign-off:**
 - Date:
+- Record whether the configured Supabase project was seeded and whether the same seed was run twice. Do not copy secret environment values into this file.
+- Current implementation checks: `npm run typecheck`, `npm run lint`, `npm test` (27 tests), and the seed script dry-run pass. The production build compiles/type-checks but stops at static page collection against an empty mock database because Cache Components requires non-empty static params. Live seeding, query shape comparison, and account login/rejection/logout have not been verified; no database writes were made.
 
 ---
 

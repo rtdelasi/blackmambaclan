@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getFeaturedMedia, getMedia } from "./media";
 
+process.env.USE_DEMO_DATA = "true";
+
 describe("media queries", () => {
   it("filters published media by kind, tournament, member, and tag", async () => {
     const images = await getMedia({ kind: "image" });
