@@ -128,14 +128,19 @@
 ---
 
 ## Phase 9 — Media & Highlights (`/media`)
-- [ ] Filter chips (`All`, `Images`, `Videos`, tournaments) filter gallery items accurately
-- [ ] Image lightbox opens inside `Modal`, navigates via arrow keys/swipe, closes on `ESC`, returns focus to trigger
-- [ ] Video items display thumbnail first; Network tab confirms no YouTube/TikTok iframe loads until clicked
-- [ ] Unsupported video hosts rejected by validation
-- [ ] Zero layout shift (CLS) on slow network throttling; `360px` layout clean
+- [x] Filter chips (`All`, `Images`, `Videos`, tournaments) filter gallery items accurately; combined filters, empty state, clear action, and reload restoration work
+- [x] Image lightbox opens inside `Modal`, navigates via arrow keys/swipe, closes on `ESC`, returns focus to trigger
+- [x] Video items display thumbnail first; no iframe or video resource request occurs until clicked; activated embed has `autoplay=0`
+- [x] Unsupported video hosts rejected by validation
+- [x] CLS remained `0` under throttled 3G; reserved thumbnail frames retained their dimensions; `360px` layout has no horizontal overflow
+- [x] Homepage highlight deep link opens the selected media item; query pagination tests cover subsequent pages
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-15
+- Production browser QA: `kind=video` showed two items; combining Videos with the Obsidian tournament showed the empty state, and reloading preserved both filters. Clearing restored all six. Homepage highlight deep link opened its matching lightbox item.
+- Lightbox arrow key and synthetic touch swipe moved between images; Escape closed it and restored focus to the originating button. Video inspection found zero iframes/video resources before “Load video”; after activation, the URL was `youtube-nocookie.com` with `autoplay=0`.
+- At 360px, one-column gallery and `scrollWidth === clientWidth`; under 400ms/150kbps throttling, CLS was `0` with lazy images pending. Load more was not visible because all six demo items fit within the 12-item first page; pagination is covered by query tests.
+- `npm run typecheck`, `npm run lint`, and `npm test` pass. Turbopack production build passed in the isolated workspace.
 
 ---
 
@@ -170,6 +175,12 @@
 ---
 
 ## Phase 12 — Advanced Features & Animation Polish
+- [x] Snake canvas animates behind homepage hero and `/about` only; no canvas on admin routes
+- [x] Reduced-motion preference renders a single static frame; changing motion preference toggles animation
+- [x] Animation pauses when the hero region leaves view and resumes when visible
+- [x] Canvas uses token colors, DPR cap 2, 24fps cap, and cleaned-up observers/listeners
+- [x] Verified no horizontal overflow at 360px, 768px, and 1280px; hero/About text contrast remains above AA
+- [x] Paired mobile Lighthouse (Lighthouse 13.8, 40ms RTT, 1,638kbps, 1x CPU): before/after scores Performance 100/100, Accessibility 100/100, Best Practices 100/100, SEO 100/100. FCP 627/773ms, LCP 1,210/773ms, TBT 82/0ms, CLS 0/0. Default simulated-mobile scores showed high run-to-run variance.
 - [ ] `/leaderboard` displays `member_leaderboard` rankings, podium, sortable columns, mobile cards, empty state
 - [ ] Admin Match Entry CRUD updates `/leaderboard`, player last-5 results, W/D/L strip, and homepage stats
 - [ ] Gamer of the Month displays on homepage
@@ -178,7 +189,8 @@
 - [ ] `prefers-reduced-motion` disables parallax, count-ups, and auto-advance; Lighthouse mobile Perf within 3 pts of Phase 4 baseline
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-15
+- Browser QA verified the 360px canvas dimensions, motion preference, off-screen pause, admin exclusion, and widths 768px/1280px. Estimated brightest-pixel contrast was 11.1:1 (hero) and 11.6:1 (About), compared with 12.4:1 over the plain background; brand tokens were not changed.
 
 ---
 

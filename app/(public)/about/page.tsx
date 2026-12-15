@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/site/PageHeader";
 import { LeadershipHierarchy } from "@/components/site/LeadershipHierarchy";
+import { SnakeBackground } from "@/components/site/SnakeBackground";
 import { Timeline } from "@/components/site/Timeline";
 import {
   Badge,
@@ -30,6 +31,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <SnakeBackground opacity={0.025} segmentCount={36} speed={0.35} />
       <PageHeader {...DEMO_ABOUT_CONTENT.page} />
 
       <Section compact surface="raised">

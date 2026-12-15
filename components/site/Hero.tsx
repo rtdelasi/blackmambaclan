@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Badge, Button, Container } from "@/components/ui";
+import { SnakeBackground } from "@/components/site/SnakeBackground";
 import type { SiteSettings } from "@/lib/queries/types";
 
 export function Hero({ settings }: { settings: SiteSettings }) {
   return (
     <section className="relative flex min-h-[calc(100svh-4rem)] items-center border-b border-border py-16 sm:py-24">
+      <SnakeBackground opacity={0.035} segmentCount={40} speed={0.45} />
       <Container>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <div className="surface-featured relative mb-8 h-36 w-36 overflow-hidden rounded-full border border-silver/50 bg-bg p-1 sm:h-44 sm:w-44">

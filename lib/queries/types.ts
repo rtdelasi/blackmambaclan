@@ -111,6 +111,9 @@ export interface MediaRecord {
   isPublished: boolean;
   createdAt: string;
   isDemo: boolean;
+  embedUrl?: string | null;
+  relatedTournament?: Pick<TournamentRecord, "id" | "slug" | "name"> | null;
+  relatedMember?: Pick<MemberRecord, "slug" | "username"> | null;
 }
 
 export interface AnnouncementRecord {

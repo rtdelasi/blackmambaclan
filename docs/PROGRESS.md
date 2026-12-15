@@ -62,6 +62,21 @@
   - The applications table has no consent column: the form requires consent before submission, but that value is not independently persisted pending a schema decision in Phase 10.
   - Verified the form at 360px with no horizontal overflow and tested keyboard navigation through form steps/review. Full keyboard-only completion remains to be verified. Focused schema tests passed (16 tests); final `npm run typecheck`, `npm run lint`, and `npm test` pass. `npm run build` passed in the isolated verification workspace; it was not rerun in the repository because its existing development server was left undisturbed.
 
+- **Phase 9 (Media & Highlights):**
+  - Added explicit public media projections and query filters/pagination, plus a reusable YouTube/TikTok host validator and privacy-friendly embed URL helper.
+  - Replaced the `/media` placeholder with URL-driven type/tournament filters, a responsive CSS-columns gallery with fixed-ratio lazy thumbnails, load-more API handling, empty/error states, and metadata. Homepage highlights link to the selected media item.
+  - Added a shared-Modal lightbox with image arrow-key and touch-swipe navigation, Escape close/focus restoration, linked tournament/player details, and video embeds that load only after explicit user action.
+  - Production-browser checks verified video/tournament filters, combined empty state and clear action, filter restoration after reload, homepage deep link, arrow/swipe navigation, Escape/focus return, and no iframe or video resource request before clicking “Load video.” After activation, the privacy-enhanced YouTube embed used `autoplay=0`.
+  - At 360px, `scrollWidth` matched `clientWidth` and the gallery used one column. Under throttled 3G network conditions, measured CLS was 0 while two lazy thumbnails remained unloaded; their reserved frames retained their dimensions. The current six demo records fit within the 12-item first page, so the Load more control was not exposed in the browser; pagination is covered by query tests.
+  - `npm run typecheck`, `npm run lint`, and `npm test` pass. The production Turbopack build passed in an isolated workspace; source is unchanged since that build.
+
+- **Phase 12 (Animation enhancement slice):**
+  - Added a low-opacity, token-colored snake canvas behind the homepage hero and `/about` only. It follows a sine-driven body path, tapers to a small head, and gently follows pointer/touch movement.
+  - The canvas uses DPR capped at 2, a 24fps render cap, reduced-motion static rendering, visibility and intersection pause/resume, debounced resize, and effect cleanup. No dependencies or design-token changes.
+  - Production browser checks passed at 360px, 768px, and 1280px; reduced motion freezes one frame, the hero animation pauses off-screen, and admin pages have no canvas. No horizontal overflow observed.
+  - Mobile Lighthouse 13.8 paired run (provided mobile network profile, 1x CPU): performance/accessibility/best-practices/SEO stayed 100/100/100/100 before and after. FCP changed 627ms→773ms; LCP 1,210ms→773ms; TBT 82ms→0ms; CLS remained 0. Default simulated-mobile runs varied substantially between repeats, so the fixed-profile paired run is recorded here.
+  - Design tokens remain unchanged. Brightest snake pixels yielded estimated silver-text contrast of 11.1:1 on the hero and 11.6:1 on About, versus 12.4:1 over the plain background; both remain comfortably above WCAG AA.
+
 ## In progress
 
 - **Phase 4 Checkpoint:** Click every link on the homepage and footer on a real phone and confirm the stats strip animates once (not on every scroll).
@@ -87,7 +102,7 @@
   - `lib/demo/about.ts` (clearly marked placeholder About-page content)
   - `lib/demo/site.ts` (`STRIKE FIRST. STRIKE CLEAN.` placeholder slogan, intro/about copy, social links, clan stats)
 - **Placeholder routes (`PlaceholderPage` — replace in Phases 7–12):**
-  - `/media`, `/news`, `/news/[slug]`, `/leaderboard`, `/recruit`, `/recruit/thanks`, `/login`, `/admin`
+  - `/news`, `/news/[slug]`, `/leaderboard`, `/login`, `/admin`
 <!-- /DEMO DATA -->
 
 ---
@@ -171,12 +186,12 @@
 - [ ] Complete the full application using keyboard only
 
 ### Phase 9 — Media and highlights
-- [ ] Implement `lib/queries/media.ts` (`getMedia`, `getFeaturedMedia`) and `lib/validation/media.ts` (allowed YouTube/TikTok hosts)
-- [ ] Build `/media` with filter chips, masonry-style responsive grid, fixed-ratio lazy thumbnails, and load more
-- [ ] Build image lightbox inside shared `Modal` (keyboard arrows, swipe, ESC, focus return)
-- [ ] Build privacy-friendly click-to-load video modal (no iframe loaded until clicked)
-- [ ] Update homepage media highlights
-- [ ] **Checkpoint:** Verify lightbox keyboard/swipe and Network tab confirms zero preloaded video iframes
+- [x] Implement `lib/queries/media.ts` (`getMedia`, `getFeaturedMedia`) and `lib/validation/media.ts` (allowed YouTube/TikTok hosts)
+- [x] Build `/media` with filter chips, masonry-style responsive grid, fixed-ratio lazy thumbnails, and load more
+- [x] Build image lightbox inside shared `Modal` (keyboard arrows, swipe, ESC, focus return)
+- [x] Build privacy-friendly click-to-load video modal (no iframe loaded until clicked)
+- [x] Update homepage media highlights
+- [x] **Checkpoint:** Verify lightbox keyboard/swipe and Network tab confirms zero preloaded video iframes
 
 ### Phase 10 — Database integration and authentication
 - [ ] Generate or write `lib/supabase/types.ts` from SQL migrations

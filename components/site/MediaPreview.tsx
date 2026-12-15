@@ -11,6 +11,7 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import type { MediaRecord } from "@/lib/queries/types";
+import { getMediaAltText } from "@/lib/utils/media";
 
 export function MediaPreview({ items }: { items: MediaRecord[] }) {
   if (items.length === 0) return null;
@@ -33,22 +34,32 @@ export function MediaPreview({ items }: { items: MediaRecord[] }) {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.slice(0, 4).map((item, idx) => {
-            const thumb = item.thumbnailUrl ?? item.url;
+            const thumb =
+              item.thumbnailUrl ?? (item.kind === "image" ? item.url : null);
             return (
               <Reveal key={item.id} delay={idx * 0.05}>
                 <Link
-                  href="/media"
+                  href={`/media?item=${encodeURIComponent(item.id)}`}
+                  aria-label={`Open media highlight: ${item.title}`}
                   className="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <Card interactive className="flex h-full flex-col overflow-hidden">
                     <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-bg">
-                      <Image
-                        src={thumb}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                      {thumb ? (
+                        <Image
+                          src={thumb}
+                          alt={getMediaAltText(item)}
+                          fill
+                          unoptimized
+                          loading="lazy"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center text-silver">
+                          <Play className="h-8 w-8" aria-hidden="true" />
+                        </div>
+                      )}
                       <div className="absolute top-2.5 left-2.5">
                         <Badge variant={item.kind === "video" ? "accent" : "default"}>
                           {item.kind === "video" && (
