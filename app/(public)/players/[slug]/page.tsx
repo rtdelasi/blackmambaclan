@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import {
   Badge,
   Button,
   Container,
   Section,
+  Skeleton,
   StatTile,
 } from "@/components/ui";
 import { Avatar } from "@/components/ui/Avatar";
@@ -99,7 +101,35 @@ function AchievementLink({ achievement }: { achievement: AchievementRecord }) {
   );
 }
 
-export default async function PlayerProfilePage({
+export default function PlayerProfilePage({
+  params,
+}: PlayerProfileProps) {
+  return (
+    <Suspense fallback={<PlayerProfileFallback />}>
+      <PlayerProfileContent params={params} />
+    </Suspense>
+  );
+}
+
+function PlayerProfileFallback() {
+  return (
+    <Section surface="raised" className="border-b border-border">
+      <Container>
+        <Skeleton className="mb-6 h-9 w-36" />
+        <div className="grid gap-8 md:grid-cols-[14rem_1fr]">
+          <Skeleton className="aspect-[4/5] w-full rounded-lg" />
+          <div className="space-y-4">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-10 w-64" />
+            <Skeleton className="h-24 w-full" />
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+async function PlayerProfileContent({
   params,
 }: PlayerProfileProps) {
   const { slug } = await params;

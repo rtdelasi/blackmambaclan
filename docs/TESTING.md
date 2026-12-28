@@ -178,7 +178,16 @@
 - [ ] Tested on mobile viewport / phone (bottom tab bar, single-column forms, unsaved-changes prompt)
 
 **Notes / Sign-off:**
-- Date:
+- Date: 2026-12-20
+- Step 11.0 + 11a (Members): `npm run typecheck`, `npm run lint`, and `npm test` (30 tests, including 3 new `memberSchema` tests) pass. `npm run build` compiled (`6.7s`) and passed TypeScript (`22.8s`), stopping at `generateStaticParams` on `/leadership/[slug]` and `/hall-of-fame/[slug]` against the unseeded local mock DB (same Phase 10 Cache Components behavior). Live browser CRUD, avatar upload, and role isolation checks remain to be executed against a configured Supabase project.
+- Step 11b (Leaders): `npm run typecheck`, `npm run lint`, and `npm test` (32 tests, including 2 new `leaderSchema` tests) pass. Live browser CRUD, up/down reorder, and member linking remain to be executed against a configured Supabase project.
+- Step 11c (Achievements & Tournaments): `npm run typecheck`, `npm run lint`, and `npm test` (35 tests, including 3 new `achievementSchema`/`tournamentSchema` tests) pass. Cross-table slug uniqueness, cover upload/cleanup, and member multi-select require live Supabase verification.
+- Step 11d (Media): `npm run typecheck`, `npm run lint`, and `npm test` (37 tests, including 2 new `mediaVideoSchema`/`parseMediaTags` tests) pass. Multi-image upload, storage cleanup on delete, and `/media` revalidation require live Supabase verification.
+- Step 11e (Applications): `npm run typecheck`, `npm run lint`, and `npm test` (37 tests) pass. Editor block (`/admin/applications` & `/admin/applications/[id]` via `requireAdmin()`), status workflow, Convert to Member, and WhatsApp template copy require live Supabase verification.
+- Step 11f (Announcements): `npm run typecheck`, `npm run lint`, and `npm test` (42 tests, including 3 `markdown.test.ts` and 2 `announcement.test.ts` tests) pass. Scheduled `publish_at`, pin, and `/news` revalidation require live Supabase verification.
+- Step 11g (Site Settings): `npm run typecheck`, `npm run lint`, and `npm test` (44 tests, including 2 new `settings.test.ts` tests) pass. Editor access blocking (`requireAdmin()`), live upsert to `site_settings`, and public `/`, `/about`, `/recruit` revalidation require live Supabase verification.
+- Step 11h (Users): `npm run typecheck`, `npm run lint`, and `npm test` (47 tests, including 3 new `user.test.ts` tests) pass. Editor/admin blocking (`requireSuper()`), email invite via `admin.ts`, role changes, and last-super-admin guard require live Supabase verification.
+- Step 11i (Audit Log & Demo Purge): `npm run typecheck`, `npm run lint`, and `npm test` (47 tests) pass. Audit log filtering, `is_demo` counts, `"PURGE DEMO"` confirmation, and storage cleanup require live Supabase verification.
 
 ---
 

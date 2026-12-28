@@ -79,6 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="relative min-h-full bg-bg text-white antialiased">

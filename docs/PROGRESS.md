@@ -213,16 +213,16 @@
 - [ ] **Checkpoint:** Verify live DB rendering, `USE_DEMO_DATA` toggle, `/admin` protection, and auth rejection for non-staff users
 
 ### Phase 11 — Admin dashboard and content management
-- [ ] Build Admin shared foundation (responsive sidebar + mobile bottom tab bar, role-aware nav, `DataTable`, `FormShell`, `ConfirmDialog`, `ImageUploader` with 4:5 crop & cleanup, `SlugField`, `StatusBadge`, audit logging, revalidation)
-- [ ] **11a** Members CRUD, deactivate/reactivate, featured/verified/gamer-of-month toggles, reorder, avatar upload, achievement links
-- [ ] **11b** Leaders CRUD, up/down reorder, responsibilities list, member link
-- [ ] **11c** Achievements and tournaments CRUD, member multi-select, cover upload, publish/featured toggles
-- [ ] **11d** Media CRUD (multi-image upload, validated video links, tags, publish toggle, storage cleanup)
-- [ ] **11e** Applications review (`admin`/`super` only): filters, status workflow, private notes, one-click Convert to Member, WhatsApp reply templates
-- [ ] **11f** Announcements CRUD: sanitized markdown preview, pin, scheduled `publish_at`, draft/publish
-- [ ] **11g** Site settings editor (`admin`/`super` only): slogan, clan info, about copy, requirements, socials, stats overrides
-- [ ] **11h** Users management (`super_admin` only): invite admin, change role, remove (last super-admin guard)
-- [ ] **11i** Audit log viewer (`admin`/`super`) and Demo data purge (`super_admin` only, `"PURGE DEMO"` confirmation + storage cleanup)
+- [x] Build Admin shared foundation (responsive sidebar + mobile bottom tab bar, role-aware nav, `DataTable`, `FormShell`, `ConfirmDialog`, `ImageUploader` with 4:5 crop & cleanup, `SlugField`, `StatusBadge`, audit logging, revalidation) and Dashboard Home (`/admin`); split `AdminSidebarNav`/`AdminMobileNav` at `lg` (`1024px`) with 5-item mobile bar + More menu and surfaced dashboard query errors instead of masking them as `0`.
+- [x] **11a** Members CRUD, deactivate/reactivate, featured/verified/gamer-of-month toggles, reorder, avatar upload, achievement links
+- [x] **11b** Leaders CRUD, up/down reorder, responsibilities list, member link
+- [x] **11c** Achievements and tournaments CRUD, member multi-select, cover upload, publish/featured toggles
+- [x] **11d** Media CRUD (multi-image upload, validated video links, tags, publish toggle, storage cleanup)
+- [x] **11e** Applications review (`admin`/`super` only): filters, status workflow, private notes, one-click Convert to Member, WhatsApp reply templates
+- [x] **11f** Announcements CRUD: sanitized markdown preview, pin, scheduled `publish_at`, draft/publish
+- [x] **11g** Site settings editor (`admin`/`super` only): slogan, clan info, about copy, requirements, socials, stats overrides
+- [x] **11h** Users management (`super_admin` only): invite admin, change role, remove (last super-admin guard)
+- [x] **11i** Audit log viewer (`admin`/`super`) and Demo data purge (`super_admin` only, `"PURGE DEMO"` confirmation + storage cleanup)
 - [ ] **Checkpoint:** Create/edit/deactivate member from phone, verify immediate public update, confirm editor cannot access `/admin/applications`
 
 ### Phase 12 — Advanced features and animations

@@ -1,5 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { getMediaEmbedUrl, mediaVideoUrlSchema } from "./media";
+import {
+  getMediaEmbedUrl,
+  mediaVideoSchema,
+  mediaVideoUrlSchema,
+  parseMediaTags,
+} from "./media";
+
+describe("parseMediaTags and mediaVideoSchema", () => {
+  it("deduplicates and normalizes comma-separated tags", () => {
+    expect(parseMediaTags(" Highlights, goals, HIGHLIGHTS , ")).toEqual([
+      "highlights",
+      "goals",
+    ]);
+  });
+
+  it("validates a complete video media payload", () => {
+    const parsed = mediaVideoSchema.safeParse({
+      title: "Final Match Winner",
+      url: "https://youtu.be/dQw4w9WgXcQ",
+      caption: "",
+      tournamentId: "",
+      memberId: "",
+      tags: ["final", "goal"],
+      isPublished: true,
+    });
+    expect(parsed.success).toBe(true);
+  });
+});
 
 describe("media video URL validation", () => {
   it("accepts YouTube and returns a privacy-enhanced embed URL", () => {

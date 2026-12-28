@@ -57,3 +57,75 @@ export const mediaVideoUrlSchema = z
   });
 
 export type MediaVideoUrl = z.infer<typeof mediaVideoUrlSchema>;
+
+export function parseMediaTags(raw: string): string[] {
+  return Array.from(
+    new Set(
+      raw
+        .split(",")
+        .map((tag) => tag.trim().toLowerCase())
+        .filter((tag) => tag.length > 0),
+    ),
+  );
+}
+
+const optionalUuid = z
+  .union([z.string().trim().uuid("Invalid selection."), z.literal("")])
+  .transform((value) => (value === "" ? null : value))
+  .nullable();
+
+const optionalCaption = z
+  .string()
+  .trim()
+  .max(400, "Caption must be 400 characters or fewer.")
+  .transform((value) => (value.length === 0 ? null : value))
+  .nullable();
+
+export const mediaTagsSchema = z
+  .array(
+    z
+      .string()
+      .trim()
+      .min(1)
+      .max(32, "Each tag must be 32 characters or fewer."),
+  )
+  .max(10, "Maximum of 10 tags allowed.");
+
+export const mediaImageBatchSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .max(120, "Title must be 120 characters or fewer."),
+  caption: optionalCaption,
+  tournamentId: optionalUuid,
+  memberId: optionalUuid,
+  tags: mediaTagsSchema,
+  isPublished: z.boolean(),
+});
+
+export const mediaVideoSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title must be at least 2 characters.")
+    .max(120, "Title must be 120 characters or fewer."),
+  url: mediaVideoUrlSchema,
+  caption: optionalCaption,
+  tournamentId: optionalUuid,
+  memberId: optionalUuid,
+  tags: mediaTagsSchema,
+  isPublished: z.boolean(),
+});
+
+export const mediaUpdateSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Title must be at least 2 characters.")
+    .max(120, "Title must be 120 characters or fewer."),
+  caption: optionalCaption,
+  tournamentId: optionalUuid,
+  memberId: optionalUuid,
+  tags: mediaTagsSchema,
+  isPublished: z.boolean(),
+});
