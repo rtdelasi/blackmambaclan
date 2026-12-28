@@ -23,6 +23,9 @@ type PlayerProfileProps = {
 
 export async function generateStaticParams() {
   const slugs = await getMemberSlugs();
+  if (slugs.length === 0) {
+    return [{ slug: "__placeholder__" }];
+  }
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -30,6 +33,7 @@ export async function generateMetadata({
   params,
 }: PlayerProfileProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const member = await getMemberBySlug(slug);
   if (!member) {
     return {
@@ -133,6 +137,7 @@ async function PlayerProfileContent({
   params,
 }: PlayerProfileProps) {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const member = await getMemberBySlug(slug);
   if (!member) notFound();
 

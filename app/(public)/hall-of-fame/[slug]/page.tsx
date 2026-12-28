@@ -74,15 +74,18 @@ export async function generateStaticParams() {
     getAchievementSlugs(),
     getTournamentSlugs(),
   ]);
-  return Array.from(new Set([...achievementSlugs, ...tournamentSlugs])).map(
-    (slug) => ({ slug }),
-  );
+  const slugs = Array.from(new Set([...achievementSlugs, ...tournamentSlugs]));
+  if (slugs.length === 0) {
+    return [{ slug: "__placeholder__" }];
+  }
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: HallOfFameDetailProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const entry = await getEntry(slug);
   if (!entry) {
     return {
@@ -143,6 +146,7 @@ export default async function HallOfFameDetailPage({
   params,
 }: HallOfFameDetailProps) {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const entry = await getEntry(slug);
   if (!entry) notFound();
 

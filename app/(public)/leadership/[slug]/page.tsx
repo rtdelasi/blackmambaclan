@@ -24,6 +24,9 @@ type LeaderProfileProps = {
 
 export async function generateStaticParams() {
   const slugs = await getLeaderSlugs();
+  if (slugs.length === 0) {
+    return [{ slug: "__placeholder__" }];
+  }
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -31,6 +34,7 @@ export async function generateMetadata({
   params,
 }: LeaderProfileProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const leader = await getLeaderBySlug(slug);
   if (!leader) {
     return {
@@ -57,6 +61,7 @@ export default async function LeaderProfilePage({
   params,
 }: LeaderProfileProps) {
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const leader = await getLeaderBySlug(slug);
   if (!leader) notFound();
 
