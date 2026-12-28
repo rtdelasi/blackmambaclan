@@ -126,10 +126,9 @@ export function MembersTableClient({
       header: "Sel",
       render: (row) => (
         <Checkbox
-          label={`Select ${row.username}`}
+          label={<span className="sr-only">{`Select ${row.username}`}</span>}
           checked={selectedIds.includes(row.id)}
           onChange={() => toggleSelect(row.id)}
-          className="[&>span]:sr-only"
         />
       ),
     },
