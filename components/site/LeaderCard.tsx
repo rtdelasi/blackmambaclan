@@ -19,33 +19,38 @@ export function LeaderCard({
       <Card
         interactive
         variant={spotlight ? "featured" : "default"}
-        className="flex h-full flex-col p-5 sm:p-6"
+        className="flex h-full flex-col overflow-hidden p-4"
       >
-        <div className="flex items-center gap-4">
-          <Avatar
-            src={leader.avatarUrl}
-            alt={`${leader.alias} portrait`}
-            name={leader.alias}
-            size={spotlight ? "lg" : "md"}
-            featured={spotlight}
-          />
-          <div className="min-w-0">
-            <h3 className="truncate font-display text-xl font-bold tracking-wide text-white uppercase">
+        <Avatar
+          src={leader.avatarUrl}
+          alt={`${leader.alias} portrait`}
+          name={leader.alias}
+          shape="portrait"
+          size="full"
+          featured={spotlight}
+        />
+
+        <div className="mt-3 flex flex-1 flex-col justify-between gap-3">
+          <div className="space-y-1.5">
+            <h3 className="truncate font-display text-xl font-bold tracking-wide text-white uppercase transition-colors group-hover:text-silver group-focus-visible:text-silver">
               {leader.alias}
             </h3>
-            <Badge variant={spotlight ? "accent" : "default"} className="mt-1">
-              {leader.position}
-            </Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant={spotlight ? "accent" : "default"}>
+                {leader.position}
+              </Badge>
+            </div>
           </div>
+
+          {statement && (
+            <p
+              className="line-clamp-2 text-sm leading-relaxed text-silver"
+              title={statement}
+            >
+              “{statement}”
+            </p>
+          )}
         </div>
-        {statement && (
-          <p
-            className="mt-4 truncate text-sm leading-relaxed text-silver"
-            title={statement}
-          >
-            “{statement}”
-          </p>
-        )}
       </Card>
     </Link>
   );

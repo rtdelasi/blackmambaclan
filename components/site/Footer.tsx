@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CurrentYear } from "@/components/site/CurrentYear";
 import { Container } from "@/components/ui";
 import type { SiteSettings } from "@/lib/queries/types";
 
@@ -104,8 +105,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center">
           <p>
-            © {settings.foundedYear}–2026 {settings.clanName}. All rights
-            reserved.
+            © {settings.foundedYear}–<CurrentYear /> {settings.clanName}. All
+            rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <span className="font-mono uppercase tracking-wider">

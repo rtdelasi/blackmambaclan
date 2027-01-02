@@ -39,7 +39,7 @@ export async function signInWithGoogle(formData: FormData) {
 
   const nextPath = safeNextPath(formData.get("next"));
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://blackmambaclan.vercel.app";
   const callbackUrl = new URL("/auth/callback", siteUrl);
   callbackUrl.searchParams.set("next", nextPath);
 

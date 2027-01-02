@@ -13,6 +13,13 @@ export function formatPlaystyle(playstyle: Playstyle | null): string {
   return PLAYSTYLE_LABELS[playstyle];
 }
 
+export function formatDivision(division: string | null): string | null {
+  const trimmed = division?.trim();
+  if (!trimmed) return null;
+  if (/^\d+$/.test(trimmed)) return `Division ${trimmed}`;
+  return trimmed;
+}
+
 export function formatShortDate(isoDate: string | null): string {
   if (!isoDate) return "";
   const date = new Date(isoDate);

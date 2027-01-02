@@ -25,7 +25,7 @@ export function Card({
         variant === "featured" &&
           "border-silver/45 bg-surface-2 surface-featured",
         interactive &&
-          "hover:-translate-y-0.5 hover:border-silver/50 hover:shadow-[var(--shadow-glow)]",
+          "hover:-translate-y-0.5 hover:border-silver/50 hover:shadow-[var(--shadow-glow)] group-focus-visible:-translate-y-0.5 group-focus-visible:border-silver/50 group-focus-visible:shadow-[var(--shadow-glow)]",
         className,
       )}
       {...props}

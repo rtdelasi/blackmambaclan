@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     description:
       "Review recruitment expectations and apply to join Black Mamba Clan.",
     type: "website",
+    images: [
+      {
+        url: "/brand/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "BLACK MAMBA CLAN official crest",
+      },
+    ],
   },
 };
 

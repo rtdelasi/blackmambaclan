@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     title: "Hall of Fame | Black Mamba Clan",
     description:
       "Championships, individual honors, and milestones earned by Black Mamba Clan.",
+    images: [
+      {
+        url: "/brand/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "BLACK MAMBA CLAN official crest",
+      },
+    ],
   },
 };
 
@@ -269,40 +277,42 @@ async function HallOfFameContent({
             description="Browse clan titles, individual honors, awards, and milestones."
           />
 
-          <form
-            method="get"
-            className="mb-6 grid gap-3 rounded-lg border border-border bg-surface-2 p-4 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
-          >
-            <Select
-              name="category"
-              label="Category"
-              defaultValue={category ?? ""}
-              options={[
-                { value: "", label: "All categories" },
-                ...CATEGORIES.map((item) => ({
-                  value: item,
-                  label: CATEGORY_LABELS[item],
-                })),
-              ]}
-            />
-            <Select
-              name="year"
-              label="Year"
-              defaultValue={year ?? ""}
-              options={[
-                { value: "", label: "All years" },
-                ...years.map((item) => ({ value: item, label: item })),
-              ]}
-            />
-            <Button type="submit" variant="secondary" size="sm">
-              Apply filters
-            </Button>
-            {(category || year) && (
-              <Button href="/hall-of-fame" variant="ghost" size="sm">
-                Clear filters
+          {allAchievements.length > 0 && (
+            <form
+              method="get"
+              className="mb-6 grid gap-3 rounded-lg border border-border bg-surface-2 p-4 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
+            >
+              <Select
+                name="category"
+                label="Category"
+                defaultValue={category ?? ""}
+                options={[
+                  { value: "", label: "All categories" },
+                  ...CATEGORIES.map((item) => ({
+                    value: item,
+                    label: CATEGORY_LABELS[item],
+                  })),
+                ]}
+              />
+              <Select
+                name="year"
+                label="Year"
+                defaultValue={year ?? ""}
+                options={[
+                  { value: "", label: "All years" },
+                  ...years.map((item) => ({ value: item, label: item })),
+                ]}
+              />
+              <Button type="submit" variant="secondary" size="sm">
+                Apply filters
               </Button>
-            )}
-          </form>
+              {(category || year) && (
+                <Button href="/hall-of-fame" variant="ghost" size="sm">
+                  Clear filters
+                </Button>
+              )}
+            </form>
+          )}
 
           <p aria-live="polite" className="mb-4 text-sm text-muted">
             {filteredAchievements.length}{" "}

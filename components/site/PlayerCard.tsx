@@ -2,9 +2,11 @@ import Link from "next/link";
 import { BadgeCheck, Star } from "lucide-react";
 import { Avatar, Badge, Card } from "@/components/ui";
 import type { MemberRecord } from "@/lib/queries/types";
-import { formatPlaystyle } from "@/lib/utils/format";
+import { formatDivision, formatPlaystyle } from "@/lib/utils/format";
 
 export function PlayerCard({ member }: { member: MemberRecord }) {
+  const division = formatDivision(member.division);
+
   return (
     <Link
       href={`/players/${member.slug}`}
@@ -59,18 +61,20 @@ export function PlayerCard({ member }: { member: MemberRecord }) {
         </div>
 
         <div className="mt-3 flex flex-1 flex-col justify-between gap-3">
-          <div>
-            <h3 className="font-display text-xl font-bold tracking-wide text-white uppercase">
+          <div className="space-y-1.5">
+            <h3 className="font-display text-xl font-bold tracking-wide text-white uppercase transition-colors group-hover:text-silver group-focus-visible:text-silver">
               {member.username}
             </h3>
-            <p className="text-xs text-silver">
-              {member.clanRole ?? "First Team"}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant={member.isFeatured ? "accent" : "default"}>
+                {member.clanRole ?? "First Team"}
+              </Badge>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>{formatPlaystyle(member.playstyle)}</Badge>
-            {member.division && <Badge variant="outline">{member.division}</Badge>}
+            <Badge variant="outline">{formatPlaystyle(member.playstyle)}</Badge>
+            {division && <Badge variant="outline">{division}</Badge>}
           </div>
         </div>
       </Card>

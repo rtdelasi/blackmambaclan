@@ -14,7 +14,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { FormationPitch } from "@/components/site/FormationPitch";
 import { getMemberAchievements, getMemberBySlug, getMemberSlugs, getAdjacentMembers } from "@/lib/queries/members";
 import type { AchievementRecord, SocialLinks } from "@/lib/queries/types";
-import { formatPlaystyle, formatShortDate } from "@/lib/utils/format";
+import { formatDivision, formatPlaystyle, formatShortDate } from "@/lib/utils/format";
 import { notFound } from "next/navigation";
 
 type PlayerProfileProps = {
@@ -217,7 +217,10 @@ async function PlayerProfileContent({
                   : "—"
               }
             />
-            <StatTile label="Division" value={member.division ?? "—"} />
+            <StatTile
+              label="Division"
+              value={formatDivision(member.division) ?? "—"}
+            />
             <StatTile
               label="Playstyle"
               value={formatPlaystyle(member.playstyle)}

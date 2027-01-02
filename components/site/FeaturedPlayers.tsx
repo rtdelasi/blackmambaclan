@@ -5,8 +5,10 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, Container, Section, SectionHeader } from "@/components/ui";
 import { PlayerCard } from "@/components/site/PlayerCard";
 import type { MemberRecord } from "@/lib/queries/types";
+import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 
 export function FeaturedPlayers({ members }: { members: MemberRecord[] }) {
+  const prefersReduced = useReducedMotion();
   const trackRef = React.useRef<HTMLDivElement>(null);
   const touchStartX = React.useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -20,13 +22,13 @@ export function FeaturedPlayers({ members }: { members: MemberRecord[] }) {
       const card = track.children.item(clamped) as HTMLElement | null;
       if (card) {
         card.scrollIntoView({
-          behavior: "smooth",
+          behavior: prefersReduced ? "auto" : "smooth",
           inline: "start",
           block: "nearest",
         });
       }
     },
-    [members.length],
+    [members.length, prefersReduced],
   );
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -67,7 +69,7 @@ export function FeaturedPlayers({ members }: { members: MemberRecord[] }) {
           title="Featured Players"
           description="Key Division 1 and tournament starters leading the Black Mamba Clan frontline."
           action={
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => scrollToIndex(activeIndex - 1)}
